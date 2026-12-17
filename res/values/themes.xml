@@ -24,7 +24,6 @@
     <attr name="colorSubLabel" format="color"/>
     <!-- Borders -->
     <attr name="keyBorderRadius" format="dimension"/>
-    <attr name="keyBorderRadiusPercent" format="float"/>
     <attr name="keyBorderWidth" format="dimension"/>
     <attr name="keyBorderWidthActivated" format="dimension"/>
     <attr name="keyBorderWidthAction" format="dimension"/>
@@ -56,7 +55,6 @@
     <item name="navigationBarColor">?attr/colorKeyboard</item>
     <item name="windowLightNavigationBar">?attr/android:isLightTheme</item>
     <item name="keyBorderRadius">10dp</item>
-    <item name="keyBorderRadiusPercent">0.17</item>
     <item name="keyBorderWidth">0.75dp</item>
     <item name="keyBorderWidthActivated">0.75dp</item>
     <item name="keyBorderWidthAction">?attr/keyBorderWidth</item>

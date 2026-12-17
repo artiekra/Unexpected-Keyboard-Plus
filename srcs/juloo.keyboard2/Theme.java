@@ -32,8 +32,6 @@ public class Theme
   public final int greyedLabelColor;
 
   // Key borders
-  public final float keyBorderRadius;
-  public final float keyBorderRadiusPercent;
   public final float keyBorderWidth;
   public final float keyBorderWidthActivated;
   public final float keyBorderWidthAction;
@@ -71,8 +69,6 @@ public class Theme
         s.getFloat(R.styleable.keyboard_secondaryDimming, 0.25f));
     greyedLabelColor = adjustLight(labelColor,
         s.getFloat(R.styleable.keyboard_greyedDimming, 0.5f));
-    keyBorderRadius = s.getDimension(R.styleable.keyboard_keyBorderRadius, 0);
-    keyBorderRadiusPercent = s.getFloat(R.styleable.keyboard_keyBorderRadiusPercent, 0.17f);
     keyBorderWidth = s.getDimension(R.styleable.keyboard_keyBorderWidth, 0);
     keyBorderWidthActivated = s.getDimension(R.styleable.keyboard_keyBorderWidthActivated, 0);
     keyBorderWidthAction = s.getDimension(R.styleable.keyboard_keyBorderWidthAction, 0);
@@ -189,11 +185,7 @@ public class Theme
       public Key(Theme theme, Config config, float keyWidth, boolean activated,
           KeyboardData.Key.Role role)
       {
-        border_radius = config.borderConfig
-          ? config.customBorderRadius * keyWidth
-          : (theme.keyBorderRadiusPercent > 0f
-              ? theme.keyBorderRadiusPercent * keyWidth
-              : theme.keyBorderRadius);
+        border_radius = config.customBorderRadius * keyWidth;
         int shadow_opacity = 0;
         if (activated)
         {
@@ -221,7 +213,7 @@ public class Theme
               break;
             default:
               bg_paint.setColor(theme.colorKey);
-              border_width = config.borderConfig ? config.customBorderLineWidth : theme.keyBorderWidth;
+              border_width = config.customBorderLineWidth;
               break;
           }
           bg_paint.setAlpha(bg_opacity);
