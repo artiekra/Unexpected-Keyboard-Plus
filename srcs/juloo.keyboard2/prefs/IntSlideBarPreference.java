@@ -14,7 +14,6 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
-import android.widget.TextView;
 import juloo.keyboard2.R;
 import java.math.BigInteger;
 import java.util.regex.Pattern;
@@ -37,7 +36,6 @@ public class IntSlideBarPreference extends DialogPreference
   private static final Pattern INTEGER_INPUT = Pattern.compile("[+-]?[0-9]+");
 
   private LinearLayout _layout;
-  private TextView _textView;
   private EditText _valueEdit;
   private SeekBar _seekBar;
 
@@ -53,8 +51,6 @@ public class IntSlideBarPreference extends DialogPreference
     super(context, attrs);
     CharSequence summary = getSummary();
     _initialSummary = (summary != null) ? summary.toString() : "%s";
-    _textView = new TextView(context);
-    _textView.setPadding(48, 40, 48, 40);
     _seekBar = new SeekBar(context);
     _seekBar.setOnSeekBarChangeListener(this);
     _min = attrs.getAttributeIntValue(null, "min", 0);
@@ -65,14 +61,16 @@ public class IntSlideBarPreference extends DialogPreference
     _seekBar.setMax(_max - _min);
     _layout = new LinearLayout(getContext());
     _layout.setOrientation(LinearLayout.VERTICAL);
-    _layout.addView(_textView);
     _valueEdit = create_value_edit(context);
-    LinearLayout.LayoutParams editParams = new LinearLayout.LayoutParams(
+    String unit = SliderDialogHelper.unit_from_summary(_initialSummary);
+    LinearLayout input_row = SliderDialogHelper.create_input_row(context,
+        _valueEdit, unit);
+    LinearLayout.LayoutParams input_params = new LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.MATCH_PARENT,
         LinearLayout.LayoutParams.WRAP_CONTENT);
     int side = dp(context, 16);
-    editParams.setMargins(side, dp(context, 4), side, dp(context, 8));
-    _layout.addView(_valueEdit, editParams);
+    input_params.setMargins(side, dp(context, 14), side, dp(context, 8));
+    _layout.addView(input_row, input_params);
     _layout.addView(_seekBar);
     _valueEdit.addTextChangedListener(new TextWatcher()
     {
@@ -108,7 +106,7 @@ public class IntSlideBarPreference extends DialogPreference
     edit.setSingleLine(true);
     edit.setImeOptions(EditorInfo.IME_ACTION_DONE);
     edit.setHint(R.string.pref_slider_value_hint);
-    edit.setBackgroundResource(R.drawable.bg_input);
+    edit.setBackground(null);
     edit.setTextColor(context.getResources().getColor(R.color.ui_text_primary));
     edit.setHintTextColor(context.getResources().getColor(R.color.ui_text_hint));
     edit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
@@ -203,7 +201,6 @@ public class IntSlideBarPreference extends DialogPreference
   {
     String f = String.format(_initialSummary, _value);
 
-    _textView.setText(f);
     setSummary(f);
   }
 
