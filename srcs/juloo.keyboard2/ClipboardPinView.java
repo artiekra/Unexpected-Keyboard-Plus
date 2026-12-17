@@ -111,6 +111,9 @@ public final class ClipboardPinView extends NonScrollListView
     {
       if (v == null)
         v = View.inflate(getContext(), R.layout.clipboard_pin_entry, null);
+      Config config = Config.globalConfig();
+      if (config != null && config.themePalette != null)
+        KeyboardPaletteStyler.style_clipboard_pin_row(v, config.themePalette);
       ((TextView)v.findViewById(R.id.clipboard_pin_text))
         .setText(_entries.get(pos));
       v.findViewById(R.id.clipboard_pin_paste).setOnClickListener(

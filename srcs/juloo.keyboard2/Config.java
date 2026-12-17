@@ -67,7 +67,9 @@ public final class Config
   public int keyActivatedOpacity; // 0 - 255
   public boolean double_tap_lock_shift;
   public float characterSize; // Ratio
-  public int theme; // Values are R.style.*
+  public int theme; // Base style resource for ContextThemeWrapper
+  public ThemePalette themePalette;
+  public String themeSignature;
   public boolean autocapitalisation;
   public KeyValue change_method_key_replacement;
   public NumberLayout selected_number_layout;
@@ -188,7 +190,9 @@ public final class Config
     characterSize =
       _prefs.getFloat("character_size", 1.15f)
       * characterSizeScale;
-    theme = getThemeId(res, _prefs.getString("theme", "white"));
+    themePalette = ThemeStore.resolve(_prefs, null);
+    theme = themePalette.baseStyleRes;
+    themeSignature = themePalette.signature();
     autocapitalisation = _prefs.getBoolean("autocapitalisation", true);
     change_method_key_replacement = get_change_method_key_replacement(_prefs);
     extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
@@ -253,18 +257,6 @@ public final class Config
 
     float def = orientation_landscape ? def_land : def_port;
     return get_dip_pref(dm, pref_base_name + suffix, def);
-  }
-
-  private int getThemeId(Resources res, String theme_name)
-  {
-    switch (theme_name)
-    {
-      case "dark": return R.style.Dark;
-      case "black": return R.style.Black;
-      case "white":
-      default:
-        return R.style.White;
-    }
   }
 
   private static KeyValue get_change_method_key_replacement(SharedPreferences prefs)

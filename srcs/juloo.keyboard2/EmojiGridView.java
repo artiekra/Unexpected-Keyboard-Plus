@@ -27,6 +27,7 @@ public class EmojiGridView extends GridView
 
   private List<Emoji> _emojiArray;
   private HashMap<Emoji, Integer> _lastUsed;
+  private int _emojiColor = 0xFFFFFFFF;
 
   /*
    ** TODO: adapt column width and emoji size
@@ -38,6 +39,17 @@ public class EmojiGridView extends GridView
     Emoji.init(context.getResources());
     setOnItemClickListener(this);
     loadLastUsed();
+    Config config = Config.globalConfig();
+    if (config != null && config.themePalette != null)
+      _emojiColor = config.themePalette.emojiColor;
+  }
+
+  public void set_emoji_color(int color)
+  {
+    _emojiColor = color;
+    if (getAdapter() != null)
+      ((BaseAdapter)getAdapter()).notifyDataSetChanged();
+    invalidate();
   }
 
   @Override
@@ -133,7 +145,7 @@ public class EmojiGridView extends GridView
     }
   }
 
-  static class EmojiViewAdpater extends BaseAdapter
+  class EmojiViewAdpater extends BaseAdapter
   {
     Context _button_context;
 
@@ -168,6 +180,7 @@ public class EmojiGridView extends GridView
 
       if (view == null)
         view = new EmojiView(_button_context);
+      view.setTextColor(_emojiColor);
       view.setEmoji(_emojiArray.get(pos));
       return view;
     }

@@ -1,6 +1,7 @@
 package juloo.keyboard2.suggestions;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.os.Build.VERSION;
 import android.text.InputType;
 import android.util.AttributeSet;
@@ -15,8 +16,10 @@ import java.util.List;
 import java.util.Locale;
 import juloo.keyboard2.Config;
 import juloo.keyboard2.KeyValue;
+import juloo.keyboard2.KeyboardPaletteStyler;
 import juloo.keyboard2.Pointers;
 import juloo.keyboard2.R;
+import juloo.keyboard2.ThemePalette;
 import juloo.keyboard2.dict.SupportedDictionaries;
 
 public class CandidatesView extends LinearLayout
@@ -62,6 +65,43 @@ public class CandidatesView extends LinearLayout
     _lang_name_view = (TextView)findViewById(R.id.candidates_lang_name);
     _dictionary_switch_button.setVisibility(View.GONE);
     _lang_name_view.setVisibility(View.GONE);
+    Config config = Config.globalConfig();
+    if (config != null)
+      apply_palette(config.themePalette);
+  }
+
+  public void apply_palette(ThemePalette palette)
+  {
+    if (palette == null)
+      return;
+    for (int i = 0; i < NUM_CANDIDATES; i++)
+    {
+      TextView v = _item_views[i];
+      if (v == null)
+        continue;
+      v.setTextColor(palette.colorLabel);
+      if (i < 3)
+        v.setBackground(KeyboardPaletteStyler.suggestion_item_background(
+            getContext(), palette));
+    }
+    if (_lang_name_view != null)
+      _lang_name_view.setTextColor(palette.colorSubLabel);
+    if (_dictionary_switch_button != null)
+      _dictionary_switch_button.setBackgroundTintList(
+          ColorStateList.valueOf(palette.colorSubLabel));
+    if (_status_no_dict != null)
+      style_status(palette);
+  }
+
+  private void style_status(ThemePalette palette)
+  {
+    TextView tv = (TextView)_status_no_dict.findViewById(android.R.id.text1);
+    if (tv != null)
+    {
+      tv.setTextColor(palette.colorLabel);
+      tv.setBackground(KeyboardPaletteStyler.suggestion_item_background(
+          getContext(), palette));
+    }
   }
 
   /** Enable or disable the candidates view. When disabled, the view is always
@@ -165,6 +205,7 @@ public class CandidatesView extends LinearLayout
     else
       _lang_name_view.setText(
           sd.get_display_name(config.current_dictionary_name));
+    apply_palette(config.themePalette);
     update_visibility();
   }
 

@@ -85,6 +85,9 @@ public final class ClipboardHistoryView extends NonScrollListView
     {
       if (v == null)
         v = View.inflate(getContext(), R.layout.clipboard_history_entry, null);
+      Config config = Config.globalConfig();
+      if (config != null && config.themePalette != null)
+        KeyboardPaletteStyler.style_clipboard_history_row(v, config.themePalette);
       ((TextView)v.findViewById(R.id.clipboard_entry_text))
         .setText(_history.get(pos));
       v.findViewById(R.id.clipboard_entry_addpin).setOnClickListener(

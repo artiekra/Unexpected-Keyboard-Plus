@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ColorDrawable;
 import android.inputmethodservice.InputMethodService;
 import android.os.Build.VERSION;
 import android.os.Handler;
@@ -162,6 +162,19 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view = (ViewGroup)inflate_view(R.layout.keyboard);
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
+    apply_keyboard_background();
+    if (_candidates_view != null)
+      _candidates_view.apply_palette(_config.themePalette);
+  }
+
+  private void apply_keyboard_background()
+  {
+    ThemePalette palette = _config.themePalette;
+    if (_keyboard_container_view == null || palette == null)
+      return;
+    ColorDrawable bg = new ColorDrawable(palette.colorKeyboard);
+    bg.setAlpha(_config.keyboardOpacity);
+    _keyboard_container_view.setBackground(bg);
   }
 
   InputMethodManager get_imm()
@@ -225,20 +238,19 @@ public class Keyboard2 extends InputMethodService
   private void refresh_config()
   {
     int prev_theme = _config.theme;
+    String prev_signature = _config.themeSignature;
     _config.refresh(getResources(), _foldStateTracker.isUnfolded(), _dictionaries);
     refresh_current_dictionary();
-    // Refreshing the theme config requires re-creating the views
-    if (prev_theme != _config.theme)
+    // Refreshing the theme palette requires re-creating the views
+    if (prev_theme != _config.theme || prev_signature == null
+        || !prev_signature.equals(_config.themeSignature))
     {
       create_keyboard_view();
       _emojiPane = null;
       _clipboard_pane = null;
       setInputView(_keyboard_container_view);
     }
-    // Set keyboard background opacity
-    Drawable bg = _keyboard_container_view.getBackground().mutate();
-    bg.setAlpha(_config.keyboardOpacity);
-    _keyboard_container_view.setBackground(bg);
+    apply_keyboard_background();
     _keyboard_layout_view.reset();
     refresh_candidates_view();
   }
@@ -447,13 +459,21 @@ public class Keyboard2 extends InputMethodService
 
         case SWITCH_EMOJI:
           if (_emojiPane == null)
+          {
             _emojiPane = (ViewGroup)inflate_view(R.layout.emoji_pane);
+            KeyboardPaletteStyler.style_emoji_pane(_emojiPane,
+                _config.themePalette);
+          }
           setInputView(_emojiPane);
           break;
 
         case SWITCH_CLIPBOARD:
           if (_clipboard_pane == null)
+          {
             _clipboard_pane = (ViewGroup)inflate_view(R.layout.clipboard_pane);
+            KeyboardPaletteStyler.style_clipboard_pane(_clipboard_pane,
+                _config.themePalette);
+          }
           setInputView(_clipboard_pane);
           break;
 

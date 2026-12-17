@@ -65,8 +65,10 @@ public class Keyboard2View extends View
   public Keyboard2View(Context context, AttributeSet attrs)
   {
     super(context, attrs);
-    _theme = new Theme(getContext(), attrs);
     _config = Config.globalConfig();
+    ThemePalette palette = (_config != null && _config.themePalette != null)
+      ? _config.themePalette : ThemeStore.resolve(null, "white");
+    _theme = new Theme(getContext(), palette);
     _pointers = new Pointers(this, _config);
     refresh_navigation_bar(context);
     setOnTouchListener(this);

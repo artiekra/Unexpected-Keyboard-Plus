@@ -82,6 +82,39 @@ public class Theme
     s.recycle();
   }
 
+  /** Constructs the runtime drawing theme from an active palette. */
+  public Theme(Context context, ThemePalette palette)
+  {
+    getKeyFont(context); // _key_font will be accessed
+    float density = context.getResources().getDisplayMetrics().density;
+    hasKeyboardGradient = false;
+    keyboardGradientStart = 0;
+    keyboardGradientEnd = 0;
+    colorKey = palette.colorKey;
+    colorKeyActivated = palette.colorKeyActivated;
+    colorKeyAction = palette.colorKeyAction;
+    colorKeySpaceBar = palette.colorKeySpaceBar;
+    colorNavBar = palette.colorNavBar;
+    isLightNavBar = palette.isLightNavBar;
+    labelColor = palette.colorLabel;
+    activatedColor = palette.colorLabelActivated;
+    pressedColor = palette.colorLabelPressed;
+    lockedColor = palette.colorLabelLocked;
+    subLabelColor = palette.colorSubLabel;
+    secondaryLabelColor = adjustLight(labelColor, palette.secondaryDimming);
+    greyedLabelColor = adjustLight(labelColor, palette.greyedDimming);
+    keyBorderWidth = palette.keyBorderWidthDp * density;
+    keyBorderWidthActivated = palette.keyBorderWidthActivatedDp * density;
+    keyBorderWidthAction = palette.keyBorderWidthActionDp * density;
+    keyBorderWidthSpaceBar = palette.keyBorderWidthSpaceBarDp * density;
+    keyBorderColorLeft = palette.keyBorderColorLeft;
+    keyBorderColorTop = palette.keyBorderColorTop;
+    keyBorderColorRight = palette.keyBorderColorRight;
+    keyBorderColorBottom = palette.keyBorderColorBottom;
+    keyShadowColor = palette.keyShadowColor;
+    keyShadowOffset = palette.keyShadowOffsetDp * density;
+  }
+
   /** Interpolate the 'value' component toward its opposite by 'alpha'. */
   static int adjustLight(int color, float alpha)
   {
