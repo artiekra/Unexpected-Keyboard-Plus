@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for agents working in this repository. This is a patched personal
+Guidance for agents working in this repository. This is a Plus personal
 fork of [Unexpected Keyboard](https://github.com/Julow/Unexpected-Keyboard).
 
 ## Project overview
@@ -17,20 +17,20 @@ fork of [Unexpected Keyboard](https://github.com/Julow/Unexpected-Keyboard).
   checked in and do not need to be regenerated for normal builds.
 - See `CONTRIBUTING.md` for upstream build instructions and tooling.
 
-## Patched fork specifics
+## Plus fork specifics
 
-- Application ID is `juloo.keyboard2.patched`; the app installs alongside the
-  original `juloo.keyboard2`.
-- App label is `Unexpected Keyboard Patched`.
-- `versionName` carries the `-patched` suffix.
+- Application ID is `juloo.keyboard2.plus`; the app installs alongside the
+  upstream `juloo.keyboard2` and any earlier build.
+- App label is `Unexpected Keyboard Plus`.
+- `versionName` carries the `-plus` suffix.
 - Release builds have R8/minification and resource shrinking disabled and are
   signed with the debug keystore unless `RELEASE_KEYSTORE` is set. The build is
   non-debuggable and uses `app_name_release`.
 - Use the low-memory build helper:
-  `./build-patched.sh assembleRelease`. Gradle is capped at `-Xmx1g` with a
+  `./build-plus.sh assembleRelease`. Gradle is capped at `-Xmx1g` with a
   single worker, no parallel execution, and no daemon; ndk-build runs with
   `-j1`. Do not run wasteful or unrelated tasks on this machine.
-- The helper copies the APK to `Unexpected-Keyboard-Patched.apk` at the repo
+- The helper copies the APK to `Unexpected-Keyboard-Plus.apk` at the repo
   root. That file is a build artifact and must never be committed.
 - Keep `README.md`, `AI.md`, and unrelated docs untouched unless the change is
   specifically about them.
@@ -52,7 +52,7 @@ Match the existing project history:
 - Use a blank line, then a body explaining *why* (and relevant behavior
   changes) when the subject is not obvious. Wrap body text at ~72 columns.
 - Do not commit build outputs or local environment files: `build/`, `.gradle/`,
-  `*.apk`, `*.keystore`, `local.properties`, and `Unexpected-Keyboard-Patched.apk`.
+  `*.apk`, `*.keystore`, `local.properties`, and `Unexpected-Keyboard-Plus.apk`.
 - Do not include unrelated formatting, refactors, README edits, or translation
   churn in a commit.
 - Describe or run relevant checks (for example a build or targeted

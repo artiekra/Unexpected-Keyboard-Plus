@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Repeatable low-memory build for the patched Unexpected Keyboard.
-# Usage: ./build-patched.sh [assembleDebug|assembleRelease]  (default: assembleDebug)
+# Repeatable low-memory build for Unexpected Keyboard Plus.
+# Usage: ./build-plus.sh [assembleDebug|assembleRelease]  (default: assembleDebug)
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -27,6 +27,6 @@ if [[ -z "$APK" ]]; then
   exit 1
 fi
 
-cp -f "$APK" Unexpected-Keyboard-Patched.apk
+cp -f "$APK" Unexpected-Keyboard-Plus.apk
 echo "Built: $APK"
-echo "Copied to: $(pwd)/Unexpected-Keyboard-Patched.apk"
+echo "Copied to: $(pwd)/Unexpected-Keyboard-Plus.apk"

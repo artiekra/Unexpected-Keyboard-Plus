@@ -18,11 +18,11 @@ android {
   ndkVersion = "27.0.12077973"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2.patched"
+    applicationId = "juloo.keyboard2.plus"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 59
-    versionName = "2.2.1-patched"
+    versionCode = 60
+    versionName = "2.2.1-plus"
     vectorDrawables.generatedDensities() // Reproducibility
     externalNativeBuild {
       ndkBuild {
