@@ -36,6 +36,7 @@ public class LauncherActivity extends Activity implements Handler.Callback
   @Override
   public void onCreate(Bundle savedInstanceState)
   {
+    setTheme(R.style.launcherTheme);
     super.onCreate(savedInstanceState);
     setContentView(R.layout.launcher_activity);
     _tryhere_text = (TextView)findViewById(R.id.launcher_tryhere_text);
@@ -78,12 +79,21 @@ public class LauncherActivity extends Activity implements Handler.Callback
   public final boolean onOptionsItemSelected(MenuItem item)
   {
     if (item.getItemId() == R.id.btnLaunchSettingsActivity)
-    {
-      Intent intent = new Intent(LauncherActivity.this, SettingsActivity.class);
-      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      startActivity(intent);
-    }
+      open_settings();
     return super.onOptionsItemSelected(item);
+  }
+
+  /** Opens the settings screen from the in-layout settings button. */
+  public void openSettings(View _btn)
+  {
+    open_settings();
+  }
+
+  void open_settings()
+  {
+    Intent intent = new Intent(LauncherActivity.this, SettingsActivity.class);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    startActivity(intent);
   }
 
   public void launch_imesettings(View _btn)

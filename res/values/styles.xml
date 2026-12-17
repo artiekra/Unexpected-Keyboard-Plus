@@ -72,17 +72,23 @@
     <item name="android:layout_weight">1</item>
     <item name="android:layout_width">fill_parent</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginHorizontal">14dp</item>
-    <item name="android:layout_marginVertical">14dp</item>
-    <item name="android:textSize">16dp</item>
+    <item name="android:layout_marginStart">4dp</item>
+    <item name="android:layout_marginEnd">4dp</item>
+    <item name="android:layout_marginTop">8dp</item>
+    <item name="android:layout_marginBottom">8dp</item>
+    <item name="android:textSize">15sp</item>
     <item name="android:textColor">?attr/colorLabel</item>
   </style>
   <style name="clipboardHeading">
-    <item name="android:layout_marginHorizontal">6dp</item>
+    <item name="android:layout_marginStart">16dp</item>
+    <item name="android:layout_marginEnd">16dp</item>
     <item name="android:layout_marginTop">14dp</item>
-    <item name="android:layout_marginBottom">0dp</item>
-    <item name="android:textSize">14dp</item>
-    <item name="android:fontWeight">700</item>
+    <item name="android:layout_marginBottom">4dp</item>
+    <item name="android:paddingTop">4dp</item>
+    <item name="android:paddingBottom">4dp</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">0.04</item>
     <item name="android:textColor">?attr/colorSubLabel</item>
   </style>
   <style name="clipboardEntryButtons">
@@ -90,58 +96,201 @@
     <item name="android:layout_width">wrap_content</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:layout_gravity">center_vertical</item>
-    <item name="android:layout_marginRight">12dp</item>
+    <item name="android:layout_marginEnd">4dp</item>
   </style>
   <style name="clipboardEntryButton">
-    <item name="android:layout_width">24dp</item>
-    <item name="android:layout_height">24dp</item>
-    <item name="android:layout_marginHorizontal">2dp</item>
+    <item name="android:layout_width">28dp</item>
+    <item name="android:layout_height">28dp</item>
+    <item name="android:layout_marginStart">2dp</item>
+    <item name="android:layout_marginEnd">2dp</item>
     <item name="android:backgroundTint">?attr/colorLabel</item>
     <item name="android:backgroundTintMode">src_in</item>
+  </style>
+  <!-- Dialogs -->
+  <style name="dialog_edit_text">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_margin">20dp</item>
+    <item name="android:background">@drawable/bg_input</item>
+    <item name="android:paddingLeft">14dp</item>
+    <item name="android:paddingRight">14dp</item>
+    <item name="android:paddingTop">12dp</item>
+    <item name="android:paddingBottom">12dp</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textColorHint">@color/ui_text_hint</item>
+    <item name="android:textSize">15sp</item>
   </style>
   <!-- Launcher activity -->
   <style name="paragraph">
     <item name="android:layout_width">fill_parent</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginVertical">8dp</item>
-    <item name="android:layout_marginHorizontal">24dp</item>
+    <item name="android:layout_marginTop">8dp</item>
+    <item name="android:layout_marginBottom">8dp</item>
+    <item name="android:layout_marginStart">20dp</item>
+    <item name="android:layout_marginEnd">20dp</item>
     <item name="android:layout_gravity">center</item>
+    <item name="android:textColor">@color/ui_text_secondary</item>
+    <item name="android:textSize">15sp</item>
+  </style>
+  <style name="launcher_title">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textSize">22sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:maxLines">2</item>
+  </style>
+  <style name="launcher_subtitle">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">@color/ui_text_secondary</item>
+    <item name="android:textSize">13sp</item>
+  </style>
+  <style name="launcher_badge">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:background">@drawable/bg_badge</item>
+    <item name="android:paddingLeft">8dp</item>
+    <item name="android:paddingRight">8dp</item>
+    <item name="android:paddingTop">2dp</item>
+    <item name="android:paddingBottom">2dp</item>
+    <item name="android:textColor">@color/ui_accent_text</item>
+    <item name="android:textSize">11sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textAllCaps">true</item>
+    <item name="android:letterSpacing">0.06</item>
+  </style>
+  <style name="launcher_card">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginStart">16dp</item>
+    <item name="android:layout_marginEnd">16dp</item>
+    <item name="android:layout_marginTop">12dp</item>
+    <item name="android:background">@drawable/bg_card</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:padding">20dp</item>
+  </style>
+  <style name="launcher_body">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textSize">15sp</item>
+    <item name="android:lineSpacingMultiplier">1.15</item>
+  </style>
+  <style name="launcher_section_label">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textSize">15sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="launcher_primary_button">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">16dp</item>
+    <item name="android:background">@drawable/bg_button_primary</item>
+    <item name="android:minHeight">50dp</item>
+    <item name="android:paddingLeft">16dp</item>
+    <item name="android:paddingRight">16dp</item>
+    <item name="android:gravity">center</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:textColor">@color/ui_on_accent</item>
+    <item name="android:textSize">15sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="launcher_secondary_button">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">10dp</item>
+    <item name="android:background">@drawable/bg_button_secondary</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:paddingLeft">16dp</item>
+    <item name="android:paddingRight">16dp</item>
+    <item name="android:gravity">center</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textSize">15sp</item>
+  </style>
+  <style name="launcher_input">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">10dp</item>
+    <item name="android:background">@drawable/bg_input</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:paddingLeft">14dp</item>
+    <item name="android:paddingRight">14dp</item>
+    <item name="android:paddingTop">12dp</item>
+    <item name="android:paddingBottom">12dp</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textColorHint">@color/ui_text_hint</item>
+    <item name="android:textSize">15sp</item>
+  </style>
+  <style name="launcher_footer">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">@color/ui_text_secondary</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:lineSpacingMultiplier">1.1</item>
+  </style>
+  <style name="launcher_footer_link">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">6dp</item>
+    <item name="android:textColor">@color/ui_accent_text</item>
+    <item name="android:textSize">13sp</item>
   </style>
   <style name="anim">
-    <item name="android:adjustViewBounds">true</item>
-    <item name="android:layout_height">120dp</item>
-    <item name="android:layout_weight">1</item>
     <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">88dp</item>
+    <item name="android:layout_weight">0</item>
+    <item name="android:adjustViewBounds">true</item>
   </style>
   <style name="anim_text">
-    <item name="android:layout_gravity">center</item>
+    <item name="android:layout_width">0dp</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginHorizontal">20dp</item>
     <item name="android:layout_weight">1</item>
-    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_marginStart">18dp</item>
+    <item name="android:gravity">center_vertical</item>
     <item name="android:textAlignment">center</item>
-    <item name="android:textSize">18dp</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textSize">20sp</item>
     <item name="android:textStyle">bold</item>
   </style>
   <style name="anim_box">
-    <item name="android:layout_gravity">center</item>
+    <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginVertical">16dp</item>
-    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_marginStart">16dp</item>
+    <item name="android:layout_marginEnd">16dp</item>
+    <item name="android:layout_marginTop">12dp</item>
     <item name="android:orientation">horizontal</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:background">@drawable/bg_card</item>
+    <item name="android:padding">16dp</item>
+  </style>
+  <style name="header_title">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:layout_marginStart">4dp</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textSize">22sp</item>
+    <item name="android:textStyle">bold</item>
   </style>
   <!-- Dictionaries activity -->
   <style name="dictionary_list_view">
     <item name="android:layout_width">fill_parent</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginVertical">24dp</item>
+    <item name="android:layout_marginTop">24dp</item>
+    <item name="android:layout_marginBottom">24dp</item>
   </style>
   <style name="dictionary_download_item">
     <item name="android:orientation">horizontal</item>
     <item name="android:layout_width">fill_parent</item>
     <item name="android:layout_height">@dimen/dictionary_download_item_width</item>
     <item name="android:gravity">center</item>
-    <item name="android:paddingHorizontal">48dp</item>
+    <item name="android:paddingLeft">48dp</item>
+    <item name="android:paddingRight">48dp</item>
   </style>
   <style name="dictionary_download_locale">
     <item name="android:layout_weight">1</item>
@@ -162,10 +311,62 @@
     <item name="android:padding">8dp</item>
     <item name="android:scaleType">fitCenter</item>
   </style>
-  <style name="appTheme" parent="@android:style/Theme.DeviceDefault.DayNight"/>
-  <style name="settingsTheme" parent="appTheme">
+  <!-- App themes -->
+  <style name="appThemeCore" parent="@android:style/Theme.DeviceDefault.DayNight">
+    <item name="android:windowBackground">@color/ui_background</item>
+    <item name="android:colorBackground">@color/ui_background</item>
+    <item name="android:colorAccent">@color/ui_accent</item>
+    <item name="android:colorControlActivated">@color/ui_accent</item>
+    <item name="android:colorControlNormal">@color/ui_text_secondary</item>
+    <item name="android:colorControlHighlight">@color/ui_ripple</item>
+    <item name="android:textColorPrimary">@color/ui_text_primary</item>
+    <item name="android:textColorSecondary">@color/ui_text_secondary</item>
+    <item name="android:textColorHint">@color/ui_text_hint</item>
+    <item name="android:textColorLink">@color/ui_accent</item>
+    <item name="android:statusBarColor">@color/ui_status_bar_legacy</item>
+    <item name="android:navigationBarColor">@color/ui_nav_bar_legacy</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+  </style>
+  <!-- API 23+ overrides this style in values-v23 to add light status bar icons. -->
+  <style name="appThemeBase" parent="appThemeCore"/>
+  <style name="appTheme" parent="appThemeBase"/>
+  <style name="launcherTheme" parent="appThemeBase">
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+  </style>
+  <style name="settingsTheme" parent="appThemeBase">
     <!-- Setting this in the activity theme so it propagate to nested
          preference screens. -->
     <item name="android:fitsSystemWindows">true</item>
+    <!-- The activity hides its framework ActionBar in onCreate so nested
+         PreferenceScreen dialogs still receive a title-capable theme. -->
+    <item name="android:preferenceStyle">@style/ModernPreference</item>
+    <item name="android:dialogPreferenceStyle">@style/ModernDialogPreference</item>
+    <item name="android:checkBoxPreferenceStyle">@style/ModernCheckBoxPreference</item>
+    <item name="android:preferenceCategoryStyle">@style/ModernPreferenceCategory</item>
+    <item name="android:preferenceScreenStyle">@style/ModernPreferenceScreen</item>
+  </style>
+  <style name="ModernPreference">
+    <item name="android:layout">@layout/pref_row</item>
+  </style>
+  <style name="ModernDialogPreference">
+    <item name="android:layout">@layout/pref_row</item>
+    <item name="android:positiveButtonText">@android:string/ok</item>
+    <item name="android:negativeButtonText">@android:string/cancel</item>
+  </style>
+  <style name="ModernCheckBoxPreference">
+    <item name="android:layout">@layout/pref_checkbox_row</item>
+    <item name="android:widgetLayout">@layout/pref_widget_checkbox</item>
+  </style>
+  <style name="ModernPreferenceCategory">
+    <item name="android:layout">@layout/pref_category</item>
+    <item name="android:shouldDisableView">false</item>
+    <item name="android:selectable">false</item>
+  </style>
+  <!-- Intentionally no android:screenLayout: PreferenceScreen falls back to
+       the platform's preference_list_fragment for nested screen dialogs,
+       while android:layout provides the row shown in the parent list. -->
+  <style name="ModernPreferenceScreen">
+    <item name="android:layout">@layout/pref_row</item>
   </style>
 </resources>

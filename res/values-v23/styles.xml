@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="appThemeBase" parent="appThemeCore">
+    <item name="android:statusBarColor">@color/ui_surface</item>
+    <item name="android:windowLightStatusBar">@bool/ui_light_system_bars</item>
+  </style>
+</resources>

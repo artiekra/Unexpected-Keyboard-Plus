@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Modern app UI palette (light) -->
+  <color name="ui_background">#F2F5FA</color>
+  <color name="ui_surface">#FFFFFF</color>
+  <color name="ui_surface_variant">#E9EEF7</color>
+  <color name="ui_surface_pressed">#DCE4F2</color>
+  <color name="ui_input_background">#FFFFFF</color>
+  <color name="ui_border">#DBE2EE</color>
+  <color name="ui_divider">#E3E8F1</color>
+  <color name="ui_accent">#2563EB</color>
+  <color name="ui_accent_text">#1D4ED8</color>
+  <color name="ui_accent_container">#DBE7FF</color>
+  <color name="ui_on_accent">#FFFFFF</color>
+  <color name="ui_text_primary">#111827</color>
+  <color name="ui_text_secondary">#4B5563</color>
+  <color name="ui_text_tertiary">#7B8496</color>
+  <color name="ui_text_hint">#8A93A6</color>
+  <color name="ui_text_disabled">#9AA3B2</color>
+  <color name="ui_ripple">#332563EB</color>
+  <color name="ui_ripple_on_accent">#40FFFFFF</color>
+  <color name="ui_hero_start">#E7F0FF</color>
+  <color name="ui_hero_end">#FFFFFF</color>
+  <!-- Used before API 23/27 can draw dark system bar icons -->
+  <color name="ui_status_bar_legacy">#1F2937</color>
+  <color name="ui_nav_bar_legacy">#1F2937</color>
+</resources>

@@ -1,25 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:fitsSystemWindows="true">
-  <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <TextView style="@style/paragraph" android:text="@string/launcher_description"/>
-    <Button style="@style/paragraph" android:text="@string/launcher_button_imesettings" android:onClick="launch_imesettings" android:layout_width="wrap_content"/>
-    <Button style="@style/paragraph" android:text="@string/launcher_button_imepicker" android:onClick="launch_imepicker" android:layout_width="wrap_content"/>
-    <Button style="@style/paragraph" android:text="@string/launcher_button_dictionaries" android:onClick="launch_dictionaries_activity" android:layout_width="wrap_content"/>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ui_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingBottom="28dp">
+
+    <!-- Top app bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">
+      <LinearLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:orientation="vertical">
+        <TextView
+            style="@style/launcher_title"
+            android:text="@string/launcher_title"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+          <TextView
+              style="@style/launcher_badge"
+              android:text="@string/launcher_badge"/>
+          <TextView
+              style="@style/launcher_subtitle"
+              android:layout_marginStart="8dp"
+              android:text="@string/launcher_subtitle"/>
+        </LinearLayout>
+      </LinearLayout>
+      <ImageButton
+          android:id="@+id/launcher_settings_btn"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:padding="10dp"
+          android:background="@drawable/bg_icon_button"
+          android:src="@drawable/cog_outline"
+          android:tint="@color/ui_text_primary"
+          android:contentDescription="@string/launcher_settings"
+          android:onClick="openSettings"/>
+    </LinearLayout>
+
+    <!-- Hero / primary actions -->
+    <LinearLayout
+        style="@style/launcher_card"
+        android:background="@drawable/bg_hero_card">
+      <TextView
+          style="@style/launcher_body"
+          android:text="@string/launcher_description"/>
+      <Button
+          style="@style/launcher_primary_button"
+          android:text="@string/launcher_button_imesettings"
+          android:onClick="launch_imesettings"/>
+      <Button
+          style="@style/launcher_secondary_button"
+          android:text="@string/launcher_button_imepicker"
+          android:onClick="launch_imepicker"/>
+      <Button
+          style="@style/launcher_secondary_button"
+          android:text="@string/launcher_button_dictionaries"
+          android:onClick="launch_dictionaries_activity"/>
+    </LinearLayout>
+
+    <!-- Gesture animation cards -->
     <LinearLayout style="@style/anim_box">
-      <ImageView style="@style/anim" android:id="@+id/launcher_anim_swipe" android:background="@drawable/doc_key_u" android:src="@drawable/doc_anim_swipe"/>
-      <TextView style="@style/anim_text" android:text="@string/launcher_anim_7"/>
+      <ImageView
+          style="@style/anim"
+          android:id="@+id/launcher_anim_swipe"
+          android:background="@drawable/doc_key_u"
+          android:src="@drawable/doc_anim_swipe"/>
+      <TextView
+          style="@style/anim_text"
+          android:text="@string/launcher_anim_7"/>
     </LinearLayout>
     <LinearLayout style="@style/anim_box">
-      <ImageView style="@style/anim" android:id="@+id/launcher_anim_circle" android:background="@drawable/doc_key_g" android:src="@drawable/doc_anim_circle"/>
-      <TextView style="@style/anim_text" android:text="@string/launcher_anim_g"/>
+      <ImageView
+          style="@style/anim"
+          android:id="@+id/launcher_anim_circle"
+          android:background="@drawable/doc_key_g"
+          android:src="@drawable/doc_anim_circle"/>
+      <TextView
+          style="@style/anim_text"
+          android:text="@string/launcher_anim_g"/>
     </LinearLayout>
     <LinearLayout style="@style/anim_box">
-      <ImageView style="@style/anim" android:id="@+id/launcher_anim_round_trip" android:background="@drawable/doc_key_g" android:src="@drawable/doc_anim_round_trip"/>
-      <TextView style="@style/anim_text" android:text="@string/launcher_anim_dash"/>
+      <ImageView
+          style="@style/anim"
+          android:id="@+id/launcher_anim_round_trip"
+          android:background="@drawable/doc_key_g"
+          android:src="@drawable/doc_anim_round_trip"/>
+      <TextView
+          style="@style/anim_text"
+          android:text="@string/launcher_anim_dash"/>
     </LinearLayout>
-    <TextView android:id="@+id/launcher_tryhere_text" style="@style/paragraph" android:text="@string/launcher_tryhere"/>
-    <EditText android:id="@+id/launcher_tryhere_area" style="@style/paragraph" android:inputType="text" android:hint="@string/launcher_tryhere_hint" android:importantForAutofill="no"/>
-    <TextView style="@style/paragraph" android:text="@string/launcher_sourcecode"/>
-    <TextView style="@style/paragraph" android:text="@string/launcher_repo_url" android:autoLink="web" android:linksClickable="true"/>
+
+    <!-- Try it here -->
+    <LinearLayout style="@style/launcher_card">
+      <TextView
+          android:id="@+id/launcher_tryhere_text"
+          style="@style/launcher_section_label"
+          android:text="@string/launcher_tryhere"/>
+      <EditText
+          android:id="@+id/launcher_tryhere_area"
+          style="@style/launcher_input"
+          android:inputType="text"
+          android:hint="@string/launcher_tryhere_hint"
+          android:importantForAutofill="no"/>
+    </LinearLayout>
+
+    <!-- Footer -->
+    <LinearLayout style="@style/launcher_card">
+      <TextView
+          style="@style/launcher_footer"
+          android:text="@string/launcher_sourcecode"/>
+      <TextView
+          style="@style/launcher_footer_link"
+          android:text="@string/launcher_repo_url"
+          android:autoLink="web"
+          android:linksClickable="true"/>
+    </LinearLayout>
   </LinearLayout>
 </ScrollView>
