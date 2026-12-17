@@ -227,11 +227,9 @@
     <item name="android:textSize">13sp</item>
   </style>
   <style name="anim">
-    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_width">wrap_content</item>
     <item name="android:layout_height">88dp</item>
-    <item name="android:layout_weight">1</item>
-    <item name="android:padding">8dp</item>
-    <item name="android:scaleType">fitCenter</item>
+    <item name="android:adjustViewBounds">true</item>
   </style>
   <style name="anim_box">
     <item name="android:layout_width">match_parent</item>

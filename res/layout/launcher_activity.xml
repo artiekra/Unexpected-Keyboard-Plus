@@ -52,23 +52,41 @@
 
     <!-- Gesture animations: single row, no character hints -->
     <LinearLayout style="@style/anim_box">
-      <ImageView
-          style="@style/anim"
-          android:id="@+id/launcher_anim_swipe"
-          android:background="@drawable/bg_anim_key"
-          android:src="@drawable/doc_anim_swipe"/>
-      <ImageView
-          style="@style/anim"
-          android:id="@+id/launcher_anim_circle"
+      <FrameLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:gravity="center">
+        <ImageView
+            style="@style/anim"
+            android:id="@+id/launcher_anim_swipe"
+            android:background="@drawable/doc_key_u"
+            android:src="@drawable/doc_anim_swipe"/>
+      </FrameLayout>
+      <FrameLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
           android:layout_marginStart="8dp"
-          android:background="@drawable/bg_anim_key"
-          android:src="@drawable/doc_anim_circle"/>
-      <ImageView
-          style="@style/anim"
-          android:id="@+id/launcher_anim_round_trip"
+          android:gravity="center">
+        <ImageView
+            style="@style/anim"
+            android:id="@+id/launcher_anim_circle"
+            android:background="@drawable/doc_key_g"
+            android:src="@drawable/doc_anim_circle"/>
+      </FrameLayout>
+      <FrameLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
           android:layout_marginStart="8dp"
-          android:background="@drawable/bg_anim_key"
-          android:src="@drawable/doc_anim_round_trip"/>
+          android:gravity="center">
+        <ImageView
+            style="@style/anim"
+            android:id="@+id/launcher_anim_round_trip"
+            android:background="@drawable/doc_key_g"
+            android:src="@drawable/doc_anim_round_trip"/>
+      </FrameLayout>
     </LinearLayout>
 
     <!-- Settings entry point -->
