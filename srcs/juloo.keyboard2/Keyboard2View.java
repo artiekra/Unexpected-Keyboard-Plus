@@ -403,6 +403,12 @@ public class Keyboard2View extends View
     float r = tc.border_radius;
     float w = tc.border_width;
     float padding = w / 2.f;
+    if (tc.shadow_offset > 0.f && tc.shadow_paint.getAlpha() != 0)
+    {
+      _tmpRect.set(x + padding, y + padding + tc.shadow_offset,
+          x + keyW - padding, y + keyH - padding + tc.shadow_offset);
+      canvas.drawRoundRect(_tmpRect, r, r, tc.shadow_paint);
+    }
     _tmpRect.set(x + padding, y + padding, x + keyW - padding, y + keyH - padding);
     canvas.drawRoundRect(_tmpRect, r, r, tc.bg_paint);
     if (w > 0.f)
@@ -436,7 +442,9 @@ public class Keyboard2View extends View
       {
         if ((flags & Pointers.FLAG_P_LOCKED) != 0)
           return _theme.lockedColor;
-        return _theme.activatedColor;
+        if ((flags & (Pointers.FLAG_P_LATCHED | Pointers.FLAG_P_FAKE)) != 0)
+          return _theme.activatedColor;
+        return _theme.pressedColor;
       }
       return _theme.pressedColor;
     }

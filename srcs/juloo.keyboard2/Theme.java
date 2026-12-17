@@ -33,6 +33,7 @@ public class Theme
 
   // Key borders
   public final float keyBorderRadius;
+  public final float keyBorderRadiusPercent;
   public final float keyBorderWidth;
   public final float keyBorderWidthActivated;
   public final float keyBorderWidthAction;
@@ -41,6 +42,8 @@ public class Theme
   public final int keyBorderColorTop;
   public final int keyBorderColorRight;
   public final int keyBorderColorBottom;
+  public final int keyShadowColor;
+  public final float keyShadowOffset;
 
   public final int colorNavBar;
   public final boolean isLightNavBar;
@@ -69,6 +72,7 @@ public class Theme
     greyedLabelColor = adjustLight(labelColor,
         s.getFloat(R.styleable.keyboard_greyedDimming, 0.5f));
     keyBorderRadius = s.getDimension(R.styleable.keyboard_keyBorderRadius, 0);
+    keyBorderRadiusPercent = s.getFloat(R.styleable.keyboard_keyBorderRadiusPercent, 0.17f);
     keyBorderWidth = s.getDimension(R.styleable.keyboard_keyBorderWidth, 0);
     keyBorderWidthActivated = s.getDimension(R.styleable.keyboard_keyBorderWidthActivated, 0);
     keyBorderWidthAction = s.getDimension(R.styleable.keyboard_keyBorderWidthAction, 0);
@@ -77,6 +81,8 @@ public class Theme
     keyBorderColorTop = s.getColor(R.styleable.keyboard_keyBorderColorTop, colorKey);
     keyBorderColorRight = s.getColor(R.styleable.keyboard_keyBorderColorRight, colorKey);
     keyBorderColorBottom = s.getColor(R.styleable.keyboard_keyBorderColorBottom, colorKey);
+    keyShadowColor = s.getColor(R.styleable.keyboard_keyShadowColor, 0);
+    keyShadowOffset = s.getDimension(R.styleable.keyboard_keyShadowOffset, 0);
     s.recycle();
   }
 
@@ -172,6 +178,8 @@ public class Theme
       public final Paint border_bottom_paint;
       public final float border_width;
       public final float border_radius;
+      public final Paint shadow_paint;
+      public final float shadow_offset;
       final Paint _label_paint;
       final Paint _special_label_paint;
       final Paint _sublabel_paint;
@@ -181,7 +189,12 @@ public class Theme
       public Key(Theme theme, Config config, float keyWidth, boolean activated,
           KeyboardData.Key.Role role)
       {
-        border_radius = config.borderConfig ? config.customBorderRadius * keyWidth : theme.keyBorderRadius;
+        border_radius = config.borderConfig
+          ? config.customBorderRadius * keyWidth
+          : (theme.keyBorderRadiusPercent > 0f
+              ? theme.keyBorderRadiusPercent * keyWidth
+              : theme.keyBorderRadius);
+        int shadow_opacity = 0;
         if (activated)
         {
           border_width = theme.keyBorderWidthActivated;
@@ -212,7 +225,12 @@ public class Theme
               break;
           }
           bg_paint.setAlpha(bg_opacity);
+          shadow_opacity = bg_opacity;
         }
+        shadow_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        int shadow_alpha = Color.alpha(theme.keyShadowColor) * shadow_opacity / 255;
+        shadow_paint.setColor((theme.keyShadowColor & 0x00FFFFFF) | (shadow_alpha << 24));
+        shadow_offset = (shadow_alpha == 0) ? 0.f : theme.keyShadowOffset;
         border_left_paint = init_border_paint(config, border_width, theme.keyBorderColorLeft);
         border_top_paint = init_border_paint(config, border_width, theme.keyBorderColorTop);
         border_right_paint = init_border_paint(config, border_width, theme.keyBorderColorRight);

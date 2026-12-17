@@ -166,8 +166,8 @@ public final class Config
     longPressInterval = _prefs.getInt("longpress_interval", 65);
     keyrepeat_enabled = _prefs.getBoolean("keyrepeat_enabled", true);
     margin_bottom = get_dip_pref_oriented(dm, "margin_bottom", 7, 3);
-    key_vertical_margin = get_dip_pref(dm, "key_vertical_margin", 1.5f) / 100;
-    key_horizontal_margin = get_dip_pref(dm, "key_horizontal_margin", 2) / 100;
+    key_vertical_margin = get_dip_pref(dm, "key_vertical_margin", 3.96f) / 100;
+    key_horizontal_margin = get_dip_pref(dm, "key_horizontal_margin", 3.36f) / 100;
     // Label brightness is used as the alpha channel
     labelBrightness = _prefs.getInt("label_brightness", 100) * 255 / 100;
     // Keyboard opacity
@@ -176,8 +176,8 @@ public final class Config
     keyActivatedOpacity = _prefs.getInt("key_activated_opacity", 100) * 255 / 100;
     // keyboard border settings
     borderConfig = _prefs.getBoolean("border_config", false);
-    customBorderRadius = _prefs.getInt("custom_border_radius", 0) / 100.f;
-    customBorderLineWidth = get_dip_pref(dm, "custom_border_line_width", 0);
+    customBorderRadius = _prefs.getInt("custom_border_radius", 17) / 100.f;
+    customBorderLineWidth = get_dip_pref(dm, "custom_border_line_width", 0.75f);
     screenHeightPixels = dm.heightPixels;
     // Row height is proportional to the screen size.
     // The keyboard is keyboardHeightPercent of the screen height on 16/9
@@ -190,7 +190,7 @@ public final class Config
     characterSize =
       _prefs.getFloat("character_size", 1.15f)
       * characterSizeScale;
-    theme = getThemeId(res, _prefs.getString("theme", ""));
+    theme = getThemeId(res, _prefs.getString("theme", "white"));
     autocapitalisation = _prefs.getBoolean("autocapitalisation", true);
     change_method_key_replacement = get_change_method_key_replacement(_prefs);
     extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
@@ -259,35 +259,13 @@ public final class Config
 
   private int getThemeId(Resources res, String theme_name)
   {
-    int night_mode = res.getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
     switch (theme_name)
     {
-      case "light": return R.style.Light;
-      case "black": return R.style.Black;
-      case "altblack": return R.style.AltBlack;
       case "dark": return R.style.Dark;
-      case "white": return R.style.White;
-      case "epaper": return R.style.ePaper;
-      case "desert": return R.style.Desert;
-      case "jungle": return R.style.Jungle;
-      case "monetlight": return R.style.MonetLight;
-      case "monetdark": return R.style.MonetDark;
-      case "monet":
-        if ((night_mode & Configuration.UI_MODE_NIGHT_NO) != 0)
-          return R.style.MonetLight;
-        return R.style.MonetDark;
-      case "rosepine": return R.style.RosePine;
-      case "everforestlight": return R.style.EverforestLight;
-      case "cobalt": return R.style.Cobalt;
-      case "pine": return R.style.Pine;
-      case "epaperblack": return R.style.ePaperBlack;
-      case "dracula": return R.style.Dracula;
-      case "gradientpurplepink": return R.style.GradientPurplePink;
+      case "black": return R.style.Black;
+      case "white":
       default:
-      case "system":
-        if ((night_mode & Configuration.UI_MODE_NIGHT_NO) != 0)
-          return R.style.Light;
-        return R.style.Dark;
+        return R.style.White;
     }
   }
 
