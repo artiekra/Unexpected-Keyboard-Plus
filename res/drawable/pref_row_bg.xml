@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/ui_ripple">
   <item>
-    <inset android:insetLeft="8dp" android:insetRight="8dp" android:insetTop="3dp" android:insetBottom="3dp">
+    <inset android:insetLeft="16dp" android:insetRight="16dp" android:insetTop="3dp" android:insetBottom="3dp">
       <shape android:shape="rectangle">
         <solid android:color="@color/ui_surface"/>
         <corners android:radius="16dp"/>
@@ -10,7 +10,7 @@
     </inset>
   </item>
   <item android:id="@android:id/mask">
-    <inset android:insetLeft="8dp" android:insetRight="8dp" android:insetTop="3dp" android:insetBottom="3dp">
+    <inset android:insetLeft="16dp" android:insetRight="16dp" android:insetTop="3dp" android:insetBottom="3dp">
       <shape android:shape="rectangle">
         <solid android:color="#FFFFFF"/>
         <corners android:radius="16dp"/>
