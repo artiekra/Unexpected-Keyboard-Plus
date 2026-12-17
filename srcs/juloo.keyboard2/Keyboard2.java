@@ -217,7 +217,7 @@ public class Keyboard2 extends InputMethodService
       _candidates_view.refresh_config(_config);
       _keyeventhandler.dictionary_changed();
     }
-    _candidates_view.setVisibility(should_show ? View.VISIBLE : View.GONE);
+    _candidates_view.set_enabled(should_show);
   }
 
   /** Might re-create the keyboard view. [_keyboard_layout_view.setKeyboard()] and
