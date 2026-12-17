@@ -25,6 +25,7 @@
         android:contentDescription="@string/action_back"
         android:onClick="goBack"/>
     <TextView
+        android:id="@+id/settings_title"
         style="@style/header_title"
         android:text="@string/settings_title"/>
   </LinearLayout>

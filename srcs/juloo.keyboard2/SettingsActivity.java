@@ -1,18 +1,38 @@
 package juloo.keyboard2;
 
+import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.preference.Preference;
 import android.preference.PreferenceActivity;
+import android.preference.PreferenceScreen;
 import android.view.View;
 import android.view.Window;
 import android.widget.ListView;
+import android.widget.TextView;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
 public class SettingsActivity extends PreferenceActivity
 {
+  static final String EXTRA_SCREEN = "settings_screen";
+  static final String SCREEN_ROOT = "root";
+  static final String SCREEN_LAYOUT = "layout";
+  static final String SCREEN_SUGGESTIONS = "suggestions";
+  static final String SCREEN_TYPING = "typing";
+  static final String SCREEN_BEHAVIOR = "behavior";
+  static final String SCREEN_STYLE = "style";
+  static final String SCREEN_STYLE_ADVANCED = "style_advanced";
+  static final String SCREEN_MARGIN_BOTTOM = "margin_bottom";
+  static final String SCREEN_KEYBOARD_HEIGHT = "keyboard_height";
+  static final String SCREEN_HORIZONTAL_MARGIN = "horizontal_margin";
+  static final String SCREEN_EXTRA_KEYS = "extra_keys";
+  static final String SCREEN_CLIPBOARD = "clipboard";
+
   @Override
   public void onCreate(Bundle savedInstanceState)
   {
-    // Hide the framework ActionBar without changing the activity theme, so
-    // nested PreferenceScreen dialogs still get a titled dialog theme.
+    // Hide the framework ActionBar without changing the activity theme.
     requestWindowFeature(Window.FEATURE_NO_TITLE);
     super.onCreate(savedInstanceState);
     // The preferences can't be read when in direct-boot mode. Avoid crashing
@@ -24,8 +44,17 @@ public class SettingsActivity extends PreferenceActivity
       Config.migrate(getPreferenceManager().getSharedPreferences());
     }
     catch (Exception _e) { fallbackEncrypted(); return; }
+
+    String screen = getIntent().getStringExtra(EXTRA_SCREEN);
+    if (screen == null)
+      screen = SCREEN_ROOT;
+    int title = screen_title(screen);
+    setTitle(title);
     setContentView(R.layout.settings_activity);
-    addPreferencesFromResource(R.xml.settings);
+    TextView title_view = (TextView)findViewById(R.id.settings_title);
+    if (title_view != null)
+      title_view.setText(title);
+    addPreferencesFromResource(screen_xml(screen));
 
     ListView list = getListView();
     if (list != null)
@@ -36,19 +65,105 @@ public class SettingsActivity extends PreferenceActivity
       list.setDrawSelectorOnTop(true);
     }
 
+    update_foldable_preferences();
+    if (Build.VERSION.SDK_INT >= 33)
+      BackCallbackRegistration.register(this);
+  }
+
+  private void update_foldable_preferences()
+  {
     boolean foldableDevice = FoldStateTracker.isFoldableDevice(this);
-    findPreference("margin_bottom_portrait_unfolded").setEnabled(foldableDevice);
-    findPreference("margin_bottom_landscape_unfolded").setEnabled(foldableDevice);
-    findPreference("horizontal_margin_portrait_unfolded").setEnabled(foldableDevice);
-    findPreference("horizontal_margin_landscape_unfolded").setEnabled(foldableDevice);
-    findPreference("keyboard_height_unfolded").setEnabled(foldableDevice);
-    findPreference("keyboard_height_landscape_unfolded").setEnabled(foldableDevice);
+    String[] keys = new String[] {
+      "margin_bottom_portrait_unfolded",
+      "margin_bottom_landscape_unfolded",
+      "horizontal_margin_portrait_unfolded",
+      "horizontal_margin_landscape_unfolded",
+      "keyboard_height_unfolded",
+      "keyboard_height_landscape_unfolded",
+    };
+    for (String key : keys)
+    {
+      Preference pref = findPreference(key);
+      if (pref != null)
+        pref.setEnabled(foldableDevice);
+    }
+  }
+
+  private static int screen_xml(String screen)
+  {
+    switch (screen)
+    {
+      case SCREEN_LAYOUT: return R.xml.settings_layout;
+      case SCREEN_SUGGESTIONS: return R.xml.settings_suggestions;
+      case SCREEN_TYPING: return R.xml.settings_typing;
+      case SCREEN_BEHAVIOR: return R.xml.settings_behavior;
+      case SCREEN_STYLE: return R.xml.settings_style;
+      case SCREEN_STYLE_ADVANCED: return R.xml.settings_style_advanced;
+      case SCREEN_MARGIN_BOTTOM: return R.xml.settings_margin_bottom;
+      case SCREEN_KEYBOARD_HEIGHT: return R.xml.settings_keyboard_height;
+      case SCREEN_HORIZONTAL_MARGIN: return R.xml.settings_horizontal_margin;
+      case SCREEN_EXTRA_KEYS: return R.xml.settings_extra_keys;
+      case SCREEN_CLIPBOARD: return R.xml.settings_clipboard;
+      default: return R.xml.settings;
+    }
+  }
+
+  private static int screen_title(String screen)
+  {
+    switch (screen)
+    {
+      case SCREEN_LAYOUT: return R.string.pref_category_layout;
+      case SCREEN_SUGGESTIONS: return R.string.pref_category_suggestions;
+      case SCREEN_TYPING: return R.string.pref_category_typing;
+      case SCREEN_BEHAVIOR: return R.string.pref_category_behavior;
+      case SCREEN_STYLE: return R.string.pref_category_style;
+      case SCREEN_STYLE_ADVANCED: return R.string.pref_style_advanced_title;
+      case SCREEN_MARGIN_BOTTOM: return R.string.pref_margin_bottom_title;
+      case SCREEN_KEYBOARD_HEIGHT: return R.string.pref_keyboard_height_title;
+      case SCREEN_HORIZONTAL_MARGIN: return R.string.pref_horizontal_margin_title;
+      case SCREEN_EXTRA_KEYS: return R.string.pref_extra_keys_title;
+      case SCREEN_CLIPBOARD: return R.string.pref_category_clipboard;
+      default: return R.string.settings_title;
+    }
+  }
+
+  @Override
+  public boolean onPreferenceTreeClick(PreferenceScreen preferenceScreen,
+      Preference preference)
+  {
+    String key = preference.getKey();
+    if (key != null && key.startsWith("nav_") && key.length() > 4)
+    {
+      open_screen(key.substring(4));
+      return true;
+    }
+    return super.onPreferenceTreeClick(preferenceScreen, preference);
+  }
+
+  private void open_screen(String screen)
+  {
+    Intent intent = new Intent(this, SettingsActivity.class);
+    intent.putExtra(EXTRA_SCREEN, screen);
+    startActivity(intent);
+    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+  }
+
+  @Override
+  public void onBackPressed()
+  {
+    go_back();
   }
 
   /** Back button in the in-layout header. */
   public void goBack(View _btn)
   {
-    onBackPressed();
+    go_back();
+  }
+
+  private void go_back()
+  {
+    finish();
+    overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
   }
 
   void fallbackEncrypted()
@@ -63,5 +178,22 @@ public class SettingsActivity extends PreferenceActivity
       .copy_preferences_to_protected_storage(this,
           getPreferenceManager().getSharedPreferences());
     super.onStop();
+  }
+
+  /** Isolated so API 33+ types are only loaded on compatible devices. */
+  private static class BackCallbackRegistration
+  {
+    static void register(final SettingsActivity activity)
+    {
+      activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+          OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+          new OnBackInvokedCallback()
+          {
+            public void onBackInvoked()
+            {
+              activity.go_back();
+            }
+          });
+    }
   }
 }
