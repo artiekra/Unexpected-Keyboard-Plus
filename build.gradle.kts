@@ -15,14 +15,21 @@ dependencies {
 android {
   namespace = "juloo.keyboard2"
   compileSdkVersion = "android-36"
+  ndkVersion = "27.0.12077973"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2"
+    applicationId = "juloo.keyboard2.patched"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 58
-    versionName = "2.2.1"
+    versionCode = 59
+    versionName = "2.2.1-patched"
     vectorDrawables.generatedDensities() // Reproducibility
+    externalNativeBuild {
+      ndkBuild {
+        // Single-job native build to keep memory usage low.
+        arguments.add("-j1")
+      }
+    }
   }
 
   sourceSets {
@@ -69,14 +76,17 @@ android {
 
   buildTypes {
     named("release") {
-      isMinifyEnabled = true
-      proguardFiles(
-        getDefaultProguardFile("proguard-android-optimize.txt"),
-        "proguard-rules.pro")
-      isShrinkResources = true
+      // Keep R8/shrinking off to avoid memory/time spikes; sign with the debug
+      // keystore when no release keystore is provided so the APK is installable.
+      isMinifyEnabled = false
+      isShrinkResources = false
       isDebuggable = false
       resValue("string", "app_name", "@string/app_name_release")
-      signingConfig = signingConfigs["release"]
+      signingConfig = if (System.getenv("RELEASE_KEYSTORE") != null) {
+        signingConfigs["release"]
+      } else {
+        signingConfigs["debug"]
+      }
       isCrunchPngs = false // Reproducibility
     }
 
@@ -84,7 +94,6 @@ android {
       isMinifyEnabled = false
       isShrinkResources = false
       isDebuggable = true
-      applicationIdSuffix = ".debug"
       resValue("string", "app_name", "@string/app_name_debug")
       resValue("bool", "debug_logs", "true")
       signingConfig = signingConfigs["debug"]
