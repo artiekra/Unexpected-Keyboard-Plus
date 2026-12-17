@@ -320,7 +320,7 @@ public final class Config
 
   /** Config migrations. */
 
-  private static int CONFIG_VERSION = 4;
+  private static int CONFIG_VERSION = 5;
 
   public static void migrate(SharedPreferences prefs)
   {
@@ -361,6 +361,14 @@ public final class Config
             prefs.getBoolean("switch_input_immediate", false) ? "prev" : "picker");
         // Fallthrough
       case 4:
+        // Drop previously persisted spacing/border defaults so the updated
+        // defaults (3.96%, 3.36%, 17%, 0.75dp) apply to existing installs.
+        e.remove("key_vertical_margin");
+        e.remove("key_horizontal_margin");
+        e.remove("custom_border_radius");
+        e.remove("custom_border_line_width");
+        // Fallthrough
+      case 5:
       default: break;
     }
     e.apply();
