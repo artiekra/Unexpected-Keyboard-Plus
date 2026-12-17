@@ -1,6 +1,7 @@
 package juloo.keyboard2;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.Preference;
@@ -29,6 +30,8 @@ public class SettingsActivity extends PreferenceActivity
   static final String SCREEN_EXTRA_KEYS = "extra_keys";
   static final String SCREEN_CLIPBOARD = "clipboard";
 
+  private String _screen = SCREEN_ROOT;
+
   @Override
   public void onCreate(Bundle savedInstanceState)
   {
@@ -48,6 +51,7 @@ public class SettingsActivity extends PreferenceActivity
     String screen = getIntent().getStringExtra(EXTRA_SCREEN);
     if (screen == null)
       screen = SCREEN_ROOT;
+    _screen = screen;
     int title = screen_title(screen);
     setTitle(title);
     setContentView(R.layout.settings_activity);
@@ -66,8 +70,35 @@ public class SettingsActivity extends PreferenceActivity
     }
 
     update_foldable_preferences();
+    update_theme_summary();
     if (Build.VERSION.SDK_INT >= 33)
       BackCallbackRegistration.register(this);
+  }
+
+  @Override
+  protected void onResume()
+  {
+    super.onResume();
+    update_theme_summary();
+  }
+
+  private void update_theme_summary()
+  {
+    if (!SCREEN_STYLE.equals(_screen))
+      return;
+    Preference pref = findPreference("nav_themes");
+    if (pref == null)
+      return;
+    try
+    {
+      SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+      ThemePalette palette = ThemeStore.resolve(prefs, null);
+      pref.setSummary(ThemeStore.displayName(this, palette));
+    }
+    catch (Exception _e)
+    {
+      pref.setSummary(R.string.pref_theme_e_white);
+    }
   }
 
   private void update_foldable_preferences()
@@ -132,12 +163,23 @@ public class SettingsActivity extends PreferenceActivity
       Preference preference)
   {
     String key = preference.getKey();
+    if ("nav_themes".equals(key))
+    {
+      open_themes();
+      return true;
+    }
     if (key != null && key.startsWith("nav_") && key.length() > 4)
     {
       open_screen(key.substring(4));
       return true;
     }
     return super.onPreferenceTreeClick(preferenceScreen, preference);
+  }
+
+  private void open_themes()
+  {
+    startActivity(new Intent(this, ThemesActivity.class));
+    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
   }
 
   private void open_screen(String screen)

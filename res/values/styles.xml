@@ -251,6 +251,53 @@
     <item name="android:textSize">22sp</item>
     <item name="android:textStyle">bold</item>
   </style>
+  <style name="theme_section_label">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:paddingLeft">36dp</item>
+    <item name="android:paddingRight">36dp</item>
+    <item name="android:paddingTop">18dp</item>
+    <item name="android:paddingBottom">6dp</item>
+    <item name="android:textColor">@color/ui_accent_text</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textAllCaps">true</item>
+    <item name="android:letterSpacing">0.08</item>
+  </style>
+  <style name="theme_editor_section">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:paddingTop">20dp</item>
+    <item name="android:paddingBottom">6dp</item>
+    <item name="android:textColor">@color/ui_accent_text</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textAllCaps">true</item>
+    <item name="android:letterSpacing">0.08</item>
+  </style>
+  <style name="theme_field_label">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:paddingTop">14dp</item>
+    <item name="android:paddingBottom">2dp</item>
+    <item name="android:textColor">@color/ui_text_secondary</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="theme_input">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">4dp</item>
+    <item name="android:background">@drawable/bg_input</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:paddingLeft">14dp</item>
+    <item name="android:paddingRight">14dp</item>
+    <item name="android:paddingTop">10dp</item>
+    <item name="android:paddingBottom">10dp</item>
+    <item name="android:textColor">@color/ui_text_primary</item>
+    <item name="android:textColorHint">@color/ui_text_hint</item>
+    <item name="android:textSize">15sp</item>
+  </style>
   <!-- Dictionaries activity -->
   <style name="dictionary_list_view">
     <item name="android:layout_width">fill_parent</item>
