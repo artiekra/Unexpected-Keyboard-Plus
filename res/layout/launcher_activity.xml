@@ -96,6 +96,8 @@
         android:layout_marginEnd="16dp"
         android:layout_marginTop="14dp"
         android:text="@string/launcher_settings"
+        android:drawableStart="@drawable/ic_settings_button"
+        android:drawablePadding="8dp"
         android:onClick="openSettings"/>
 
     <!-- Try it here -->
