@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voice_pane_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:background="@color/ui_background"
+    android:paddingLeft="18dp"
+    android:paddingRight="18dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
+    android:minHeight="150dp"
+    android:hardwareAccelerated="false">
+
+  <TextView
+      android:id="@+id/voice_title"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:textColor="@color/ui_text_primary"
+      android:textSize="17sp"
+      android:fontFamily="sans-serif-medium"/>
+
+  <TextView
+      android:id="@+id/voice_status"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="4dp"
+      android:textColor="@color/ui_text_secondary"
+      android:textSize="13sp"/>
+
+  <ProgressBar
+      android:id="@+id/voice_progress"
+      style="?android:attr/progressBarStyleHorizontal"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:max="100"
+      android:progress="0"
+      android:visibility="gone"/>
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="14dp"
+      android:orientation="horizontal"
+      android:gravity="end|center_vertical">
+
+    <Button
+        android:id="@+id/voice_stop_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:minHeight="44dp"
+        android:minWidth="88dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:background="@drawable/bg_button_primary"
+        android:textColor="@color/ui_on_accent"
+        android:textAllCaps="false"
+        android:text="Stop"
+        android:visibility="gone"/>
+
+    <Button
+        android:id="@+id/voice_cancel_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:minHeight="44dp"
+        android:minWidth="88dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:background="@drawable/bg_button_secondary"
+        android:textColor="@color/ui_text_primary"
+        android:textAllCaps="false"
+        android:text="Cancel"
+        android:visibility="gone"/>
+
+    <Button
+        android:id="@+id/voice_action_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:minWidth="88dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:background="@drawable/bg_button_primary"
+        android:textColor="@color/ui_on_accent"
+        android:textAllCaps="false"
+        android:text="Close"
+        android:visibility="gone"/>
+  </LinearLayout>
+</LinearLayout>

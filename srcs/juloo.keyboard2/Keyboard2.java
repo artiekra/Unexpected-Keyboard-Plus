@@ -19,6 +19,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.view.inputmethod.InputMethodSubtype;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,6 +35,8 @@ import juloo.keyboard2.dict.SupportedDictionaries;
 import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.suggestions.CandidatesView;
 import juloo.keyboard2.suggestions.Suggestions;
+import juloo.keyboard2.voice.LocalVoiceController;
+import juloo.keyboard2.voice.VoiceSettings;
 
 public class Keyboard2 extends InputMethodService
   implements SharedPreferences.OnSharedPreferenceChangeListener
@@ -44,6 +47,7 @@ public class Keyboard2 extends InputMethodService
   private CandidatesView _candidates_view;
   private Suggestions _suggestions;
   private KeyEventHandler _keyeventhandler;
+  private LocalVoiceController _localVoice;
   /** If not 'null', the layout to use instead of [_config.current_layout]. */
   private KeyboardData _currentSpecialLayout;
   /** Layout associated with the currently selected locale. Not 'null'. */
@@ -161,6 +165,7 @@ public class Keyboard2 extends InputMethodService
     _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions);
     KeyValue.Stateful._handler = recvr;
     _config.handler = _keyeventhandler;
+    _localVoice = createLocalVoiceController();
     _prefs.registerOnSharedPreferenceChangeListener(this);
     Logs.set_debug_logs(getResources().getBoolean(R.bool.debug_logs));
     refreshSubtypeImm();
@@ -173,9 +178,77 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onDestroy() {
     _destroyed = true;
+    if (_localVoice != null)
+      _localVoice.on_destroy();
     super.onDestroy();
 
     _foldStateTracker.close();
+  }
+
+  private LocalVoiceController createLocalVoiceController()
+  {
+    return new LocalVoiceController(new LocalVoiceController.Host()
+    {
+      public Context getContext()
+      {
+        return Keyboard2.this;
+      }
+
+      public void showVoiceView(View view)
+      {
+        setInputView(view);
+      }
+
+      public void restoreKeyboardView()
+      {
+        if (_keyboard_container_view != null)
+          setInputView(_keyboard_container_view);
+      }
+
+      public InputConnection getCurrentInputConnection()
+      {
+        return Keyboard2.this.getCurrentInputConnection();
+      }
+
+      public void insertVoiceText(String text)
+      {
+        if (_keyeventhandler != null)
+          _keyeventhandler.send_text(text);
+      }
+
+      public void openVoiceModels()
+      {
+        try
+        {
+          Intent intent = new Intent();
+          intent.setClassName(Keyboard2.this,
+              "juloo.keyboard2.VoiceModelsActivity");
+          intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+          startActivity(intent);
+        }
+        catch (Exception e)
+        {
+          Toast.makeText(Keyboard2.this,
+              "Could not open language packs", Toast.LENGTH_SHORT).show();
+        }
+      }
+
+      public void openAppSettings()
+      {
+        try
+        {
+          Intent intent = new Intent(
+              android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+              android.net.Uri.fromParts("package", getPackageName(), null));
+          intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+          startActivity(intent);
+        }
+        catch (Exception _e)
+        {
+          // Nothing else to open.
+        }
+      }
+    });
   }
 
   private void create_keyboard_view()
@@ -284,6 +357,11 @@ public class Keyboard2 extends InputMethodService
     int prev_theme = _config.theme;
     String prev_signature = _config.themeSignature;
     _config.refresh(getResources(), _foldStateTracker.isUnfolded(), _dictionaries);
+    // The system voice fallback may have hidden the voice key when no voice
+    // IME was installed. Local whisper typing does not depend on a voice IME,
+    // so always offer the key while the whisper engine is selected.
+    if (VoiceSettings.usesWhisper(Config.globalPrefs()))
+      _config.shouldOfferVoiceTyping = true;
     refresh_current_dictionary();
     // Refreshing the theme palette requires re-creating the views
     if (prev_theme != _config.theme || prev_signature == null
@@ -318,6 +396,8 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
+    if (_localVoice != null)
+      _localVoice.cancel();
     _config.editor_config.refresh(info, getResources());
     refresh_config();
     _currentSpecialLayout = refresh_special_layout();
@@ -429,12 +509,32 @@ public class Keyboard2 extends InputMethodService
   public void onFinishInputView(boolean finishingInput)
   {
     super.onFinishInputView(finishingInput);
+    if (_localVoice != null)
+      _localVoice.cancel();
     _keyboard_layout_view.reset();
+  }
+
+  @Override
+  public void onStartInput(EditorInfo info, boolean restarting)
+  {
+    super.onStartInput(info, restarting);
+    if (_localVoice != null)
+      _localVoice.cancel();
+  }
+
+  @Override
+  public void onFinishInput()
+  {
+    if (_localVoice != null)
+      _localVoice.cancel();
+    super.onFinishInput();
   }
 
   @Override
   public void onSharedPreferenceChanged(SharedPreferences _prefs, String _key)
   {
+    if (_localVoice != null)
+      _localVoice.on_prefs_changed(_prefs);
     refresh_config();
     _keyboard_layout_view.setKeyboard(current_layout());
   }
@@ -556,6 +656,12 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case SWITCH_VOICE_TYPING:
+          if (_localVoice != null
+              && VoiceSettings.usesWhisper(Config.globalPrefs()))
+          {
+            _localVoice.start(Config.globalPrefs());
+            break;
+          }
           if (!VoiceImeSwitcher.switch_to_voice_ime(Keyboard2.this, get_imm(),
                 Config.globalPrefs()))
             _config.shouldOfferVoiceTyping = false;

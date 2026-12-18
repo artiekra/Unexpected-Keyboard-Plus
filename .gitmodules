@@ -1,3 +1,6 @@
 [submodule "vendor/cdict"]
 	path = vendor/cdict
 	url = https://github.com/Julow/cdict
+[submodule "vendor/whisper.cpp"]
+	path = vendor/whisper.cpp
+	url = https://github.com/ggml-org/whisper.cpp.git
