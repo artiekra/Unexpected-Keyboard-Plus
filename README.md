@@ -5,7 +5,8 @@ Lightweight and privacy-conscious virtual keyboard for Android.
 This is a fork of https://github.com/Julow/Unexpected-Keyboard:
 - Updated out-of-the-box keyboard design
 - Customizing keyboard theme now possible within the app
-- Improved bigram suggestions
+- Improved suggestions with bigrams
+- Built-in voice typing with whisper.cpp
 - Updated design of keyboard settings menus
 
 All modifications done by AI - use at your own discretion, nothing will be upstreamed because of AI policies. All the development is based on my own, personal preferences, for how the keyboard should feel.
