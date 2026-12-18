@@ -2,14 +2,18 @@ package juloo.keyboard2;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.StateListDrawable;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 /** Applies a ThemePalette to programmatically inflated keyboard surfaces. */
@@ -131,6 +135,93 @@ public final class KeyboardPaletteStyler
     if (view == null)
       return;
     view.setBackgroundTintList(ColorStateList.valueOf(color));
+  }
+
+  /** Applies the active keyboard palette to the in-keyboard voice pane. */
+  public static void style_voice_pane(View pane, Config config)
+  {
+    if (pane == null || config == null || config.themePalette == null)
+      return;
+    ThemePalette palette = config.themePalette;
+
+    ColorDrawable background = new ColorDrawable(palette.colorKeyboard);
+    background.setAlpha(config.keyboardOpacity);
+    pane.setBackground(background);
+
+    View title = pane.findViewById(R.id.voice_title);
+    if (title instanceof TextView)
+      ((TextView) title).setTextColor(palette.colorLabel);
+    View status = pane.findViewById(R.id.voice_status);
+    if (status instanceof TextView)
+      ((TextView) status).setTextColor(palette.colorSubLabel);
+
+    View progress = pane.findViewById(R.id.voice_progress);
+    if (progress instanceof ProgressBar)
+    {
+      ProgressBar bar = (ProgressBar) progress;
+      bar.setProgressTintList(
+          ColorStateList.valueOf(palette.colorLabelActivated));
+      bar.setProgressBackgroundTintList(
+          ColorStateList.valueOf(with_alpha(palette.colorSubLabel, 0x40)));
+    }
+
+    style_voice_keycap(pane.findViewById(R.id.voice_stop_button), config);
+    style_voice_keycap(pane.findViewById(R.id.voice_cancel_button), config);
+  }
+
+  private static void style_voice_keycap(View view, Config config)
+  {
+    if (!(view instanceof Button) || config.themePalette == null)
+      return;
+    Button button = (Button) view;
+    ThemePalette palette = config.themePalette;
+    Context context = button.getContext();
+
+    int radius = Math.round(config.customBorderRadius * dp(context, 44f));
+    int stroke = Math.max(0, Math.round(config.customBorderLineWidth));
+
+    StateListDrawable states = new StateListDrawable();
+    states.addState(new int[] { android.R.attr.state_pressed },
+        keycap_drawable(palette.colorKeyActivated,
+            palette.keyBorderColorLeft, config.keyActivatedOpacity,
+            stroke, radius));
+    states.addState(new int[] {},
+        keycap_drawable(palette.colorKey, palette.keyBorderColorLeft,
+            config.keyOpacity, stroke, radius));
+
+    button.setBackground(states);
+    button.setBackgroundTintList(null);
+    button.setTextColor(with_alpha(palette.colorLabel,
+        config.labelBrightness));
+    button.setTextSize(13f);
+    button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    button.setAllCaps(false);
+    button.setGravity(Gravity.CENTER);
+    button.setIncludeFontPadding(false);
+    button.setPadding(0, 0, 0, 0);
+    button.setMinWidth(0);
+    button.setMinimumWidth(0);
+    button.setMinHeight(0);
+    button.setMinimumHeight(0);
+    button.setStateListAnimator(null);
+  }
+
+  private static GradientDrawable keycap_drawable(int fill_color,
+      int border_color, int opacity, int stroke, int radius)
+  {
+    GradientDrawable shape = new GradientDrawable();
+    shape.setShape(GradientDrawable.RECTANGLE);
+    shape.setColor(with_alpha(fill_color, opacity));
+    shape.setCornerRadius(radius);
+    if (stroke > 0)
+      shape.setStroke(stroke, with_alpha(border_color, opacity));
+    return shape;
+  }
+
+  private static int with_alpha(int color, int alpha)
+  {
+    int a = Math.max(0, Math.min(255, alpha));
+    return (color & 0x00FFFFFF) | (a << 24);
   }
 
   public static int dp(Context context, float value)

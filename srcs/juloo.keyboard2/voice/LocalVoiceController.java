@@ -41,13 +41,15 @@ public final class LocalVoiceController
     void insertVoiceText(String text);
     void openVoiceModels();
     void openAppSettings();
+    void styleVoicePane(View pane);
+    void applyVoiceBottomMargin(View pane);
   }
 
   private static final String TAG = "LocalVoice";
   private static final int SAMPLE_RATE = 16000;
   private static final int MAX_SAMPLES = SAMPLE_RATE * 60;
-  private static final int INITIAL_SILENCE_SAMPLES = SAMPLE_RATE * 5;
-  private static final int SILENCE_SAMPLES_AFTER_SPEECH = (SAMPLE_RATE * 6) / 5;
+  private static final int INITIAL_SILENCE_SAMPLES = SAMPLE_RATE * 8;
+  private static final int SILENCE_SAMPLES_AFTER_SPEECH = (SAMPLE_RATE * 7) / 2;
   private static final int MIN_TRANSCRIBE_SAMPLES = SAMPLE_RATE / 10;
   private static final float SPEECH_RMS_THRESHOLD = 0.015f;
 
@@ -815,7 +817,11 @@ public final class LocalVoiceController
   private void show_pane()
   {
     ensure_pane();
-    if (_pane == null || _pane_visible)
+    if (_pane == null)
+      return;
+    _host.styleVoicePane(_pane);
+    _host.applyVoiceBottomMargin(_pane);
+    if (_pane_visible)
       return;
     _pane_visible = true;
     _host.showVoiceView(_pane);

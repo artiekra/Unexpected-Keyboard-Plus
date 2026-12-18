@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.graphics.Insets;
 import android.graphics.drawable.ColorDrawable;
 import android.inputmethodservice.InputMethodService;
 import android.os.Build.VERSION;
@@ -48,6 +49,7 @@ public class Keyboard2 extends InputMethodService
   private Suggestions _suggestions;
   private KeyEventHandler _keyeventhandler;
   private LocalVoiceController _localVoice;
+  private int _voice_bottom_inset = 0;
   /** If not 'null', the layout to use instead of [_config.current_layout]. */
   private KeyboardData _currentSpecialLayout;
   /** Layout associated with the currently selected locale. Not 'null'. */
@@ -248,7 +250,63 @@ public class Keyboard2 extends InputMethodService
           // Nothing else to open.
         }
       }
+
+      public void styleVoicePane(View pane)
+      {
+        KeyboardPaletteStyler.style_voice_pane(pane, _config);
+      }
+
+      public void applyVoiceBottomMargin(View pane)
+      {
+        apply_voice_bottom_margin(pane);
+      }
     });
+  }
+
+  private void apply_voice_bottom_margin(final View pane)
+  {
+    final int base_key = R.id.voice_pane_root;
+    Object stored = pane.getTag(base_key);
+    final int base_padding;
+    if (stored instanceof Integer)
+      base_padding = (Integer) stored;
+    else
+    {
+      base_padding = pane.getPaddingBottom();
+      pane.setTag(base_key, base_padding);
+    }
+
+    int bottom = base_padding + Math.round(_config.margin_bottom)
+        + _voice_bottom_inset;
+    pane.setPadding(pane.getPaddingLeft(), pane.getPaddingTop(),
+        pane.getPaddingRight(), bottom);
+
+    if (VERSION.SDK_INT >= 35)
+    {
+      pane.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener()
+      {
+        public WindowInsets onApplyWindowInsets(View v, WindowInsets wi)
+        {
+          int inset_types = WindowInsets.Type.systemBars()
+              | WindowInsets.Type.displayCutout();
+          android.graphics.Insets insets = wi.getInsets(inset_types);
+          _voice_bottom_inset = insets.bottom;
+          Object saved = v.getTag(base_key);
+          int base = (saved instanceof Integer) ? (Integer) saved
+              : base_padding;
+          int inset_bottom = base + Math.round(_config.margin_bottom)
+              + insets.bottom;
+          v.setPadding(v.getPaddingLeft(), v.getPaddingTop(),
+              v.getPaddingRight(), inset_bottom);
+          return WindowInsets.CONSUMED;
+        }
+      });
+      pane.requestApplyInsets();
+    }
+    else
+    {
+      pane.setOnApplyWindowInsetsListener(null);
+    }
   }
 
   private void create_keyboard_view()
