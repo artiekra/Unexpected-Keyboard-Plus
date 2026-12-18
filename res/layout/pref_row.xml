@@ -16,6 +16,7 @@
       android:layout_height="24dp"
       android:layout_marginEnd="14dp"
       android:layout_gravity="center_vertical"
+      android:duplicateParentState="true"
       android:tint="@color/ui_accent_text"
       android:visibility="gone"
       android:importantForAccessibility="no"/>
@@ -23,11 +24,13 @@
       android:layout_width="0dp"
       android:layout_height="wrap_content"
       android:layout_weight="1"
+      android:duplicateParentState="true"
       android:orientation="vertical">
     <TextView
         android:id="@android:id/title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:duplicateParentState="true"
         android:textColor="@color/pref_title_color"
         android:textSize="16sp"
         android:fontFamily="sans-serif-medium"/>
@@ -36,6 +39,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
+        android:duplicateParentState="true"
         android:textColor="@color/pref_summary_color"
         android:textSize="13sp"
         android:visibility="gone"/>
@@ -45,12 +49,14 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_gravity="center_vertical"
-      android:layout_marginStart="8dp"/>
+      android:layout_marginStart="8dp"
+      android:duplicateParentState="true"/>
   <ImageView
       android:layout_width="18dp"
       android:layout_height="18dp"
       android:layout_marginStart="6dp"
       android:layout_gravity="center_vertical"
+      android:duplicateParentState="true"
       android:src="@drawable/ic_chevron_right"
       android:tint="@color/pref_icon_color"
       android:importantForAccessibility="no"/>

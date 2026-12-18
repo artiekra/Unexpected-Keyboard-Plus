@@ -219,7 +219,7 @@
     <string name="pref_split_layout_landscape">In landscape orientation</string>
     <string name="pref_split_layout_wide">On wide screens</string>
     <string name="pref_category_voice">Voice typing</string>
-    <string name="pref_voice_key_summary">Show a voice typing key in the keyboard. Synced with the Add keys screen.</string>
+    <string name="pref_voice_key_summary">Show a voice typing key in the keyboard.</string>
     <string name="pref_voice_engine_title">Voice input engine</string>
     <string name="pref_voice_engine_e_system">System voice input</string>
     <string name="pref_voice_engine_e_whisper">Whisper (on-device)</string>

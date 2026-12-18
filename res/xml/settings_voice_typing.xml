@@ -5,22 +5,25 @@
       android:title="@string/key_descr_voice_typing"
       android:summary="@string/pref_voice_key_summary"
       android:defaultValue="true"/>
-  <ListPreference
+  <juloo.keyboard2.prefs.VoiceEnginePreference
       android:key="voice_input_engine"
       android:title="@string/pref_voice_engine_title"
       android:entries="@array/voice_engine_entries"
       android:entryValues="@array/voice_engine_values"
       android:defaultValue="system"
-      android:summary="%s"/>
+      android:summary="%s"
+      android:dependency="extra_key_voice_typing"/>
   <Preference
       android:key="voice_models"
       android:title="@string/pref_voice_models_title"
-      android:summary="@string/pref_voice_models_summary_none"/>
+      android:summary="@string/pref_voice_models_summary_none"
+      android:dependency="voice_input_engine"/>
   <ListPreference
       android:key="voice_language"
       android:title="@string/pref_voice_language_title"
       android:entries="@array/voice_language_entries"
       android:entryValues="@array/voice_language_values"
       android:defaultValue="auto"
-      android:summary="%s"/>
+      android:summary="%s"
+      android:dependency="voice_input_engine"/>
 </PreferenceScreen>
