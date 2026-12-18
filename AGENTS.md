@@ -13,8 +13,9 @@ architecture, files, or commits match this tree.
 - Android resources live in `res/`, layouts in `res/layout/`, preferences in
   `res/xml/`, and the manifest is `AndroidManifest.xml`.
 - `vendor/cdict` is a git submodule with the native dictionary library
-  (`libcdict`), built with `ndk-build`. Initialize it
-  (`git submodule update --init`) before building.
+  (`libcdict`), and `vendor/whisper.cpp` is a git submodule pinned to
+  whisper.cpp v1.9.6. Both are built with `ndk-build`; initialize them
+  (`git submodule update --init --recursive`) before building.
 - Checked-in generated files (`srcs/juloo.keyboard2/ComposeKeyData.java`,
   `res/values/layouts.xml`, `res/xml/method.xml`, `res/raw/emojis.txt`) are
   not regenerated for normal builds. Dictionary/bigram metadata lives in
@@ -30,8 +31,8 @@ architecture, files, or commits match this tree.
   `juloo.keyboard2` and no longer updates older `juloo.keyboard2.plus` builds.
 - The Java namespace/package remains `juloo.keyboard2`; do not move Java
   packages or change component class names when touching app IDs.
-- Versioning restarted for the diverged fork: `versionName = "1.0.0"`,
-  `versionCode = 1`, with no `-plus` suffix.
+- Versioning restarted for the diverged fork: currently
+  `versionName = "1.1.0"`, `versionCode = 2`, with no `-plus` suffix.
 
 ## Build and release
 
@@ -56,8 +57,9 @@ architecture, files, or commits match this tree.
   keystore or signing properties.
 - The helper copies the APK to `Unexpected-Keyboard-Plus.apk` at the repo
   root. That file is a build artifact and must never be committed.
-- Initializing `vendor/cdict` and having OpenJDK 17 plus an Android SDK
-  (platform 36, build-tools, NDK) available is required for a build.
+- Initializing `vendor/cdict` and `vendor/whisper.cpp` and having OpenJDK 17
+  plus an Android SDK (platform 36, build-tools, NDK) available is required
+  for a build.
 
 ## Fork features (high level)
 
@@ -67,9 +69,14 @@ architecture, files, or commits match this tree.
 - Five built-in themes (Clean Minimal Light, Warm Paper Light, True Black
   OLED, Warm Charcoal Dark, Dark), plus custom theme creation/editing with a
   color picker.
-- Always-populated suggestion strip, bigram context predictions, and
-  automatic downloads of matching dictionaries and bigram models (Pegoku
-  dictionary fork for ca/es/en_US/en_GB).
+ - Always-populated suggestion strip, bigram context predictions, and
+   automatic downloads of matching dictionaries and bigram models (Pegoku
+   dictionary fork for ca/es/en_US/en_GB).
+ - Voice typing supports the existing system voice IME or an optional
+   on-device whisper.cpp engine. Whisper models are not bundled in the APK;
+   language packs are downloaded on demand from Hugging Face into app-private
+   storage and verified by size and SHA-256. The native whisper backend is
+   CPU-only, linked statically into `libwhisper_jni.so` per ABI.
 
 ## Documentation and translations
 
