@@ -1,27 +1,16 @@
-# Unexpected Keyboard [<img src="https://hosted.weblate.org/widget/unexpected-keyboard/svg-badge.svg" alt="État de la traduction" />](https://hosted.weblate.org/engage/unexpected-keyboard/)
-
----
-
-⚠️ Google wants to kill the open-source Android community.
-
-See [keepandroidopen.org](https://keepandroidopen.org/) and the [F-Droid blog](https://f-droid.org/en/2025/09/29/google-developer-registration-decree.html).
-
----
-
-<p align="center">
-<img src="./logo.hex.svg" alt="logo" width="250"/>
-</p>
-
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/juloo.keyboard2/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-     alt="Get it on Google Play"
-     height="80">](https://play.google.com/store/apps/details?id=juloo.keyboard2)
+# Unexpected Keyboard Plus
 
 Lightweight and privacy-conscious virtual keyboard for Android.
 
-https://github.com/Julow/Unexpected-Keyboard/assets/2310568/28f8f6fe-ac13-46f3-8c5e-d62443e16d0d
+This is a fork of https://github.com/Julow/Unexpected-Keyboard:
+- Updated out-of-the-box keyboard design
+- Customizing keyboard theme now possible within the app
+- Improved bigram suggestions
+- Updated design of keyboard settings menus
+
+All modifications done by AI - use at your own discretion, nothing will be upstreamed because of AI policies. All the development is based on my own, personal preferences, for how the keyboard should feel.
+
+https://github.com/user-attachments/assets/397e39ec-3c9f-4521-8f72-623fc36967c9
 
 The main feature is that you can type more characters by swiping the keys towards the corners.
 
@@ -32,23 +21,12 @@ This application contains no ads and is open source.
 
 Usage: to apply the symbols located in the corners of each key, slide your finger in the direction of the symbols. For example, the Settings are opened by sliding in the left down corner.
 
-| <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Screenshot-1" /> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Screenshot-2"/> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Screenshot-3"/> |
-| --- | --- | --- |
-| <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="Screenshot-4" /> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="Screenshot-5" /> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" alt="Screenshot-6" /> |
-
-## Help translate the application
-
-Improve the application translations [using Weblate](https://hosted.weblate.org/engage/unexpected-keyboard/).
-
-[<img src="https://hosted.weblate.org/widget/unexpected-keyboard/multi-auto.svg" alt="État de la traduction" />](https://hosted.weblate.org/engage/unexpected-keyboard/)
+| <img width="1216" height="1252" alt="image" src="https://github.com/user-attachments/assets/e916b258-e18c-450d-8df5-d4a9be9bb3aa" /> | <img width="1216" height="1247" alt="image" src="https://github.com/user-attachments/assets/69869dde-f12e-430b-a9f4-f2752ce47b6a" /> |
+| --- | --- |
+| <img width="1179" height="2560" alt="image" src="https://github.com/user-attachments/assets/6d3995e9-2fce-4870-a2cc-8ebddd7803c2" />| <img width="1179" height="2560" alt="image" src="https://github.com/user-attachments/assets/fa92388f-0d34-4861-9cc4-8af09721074a" /> |
 
 ## Contributing
 
-For instructions on building the application, see
-[Contributing](CONTRIBUTING.md).
+I am not planning to accept contributions, but you are free to make suggestions on the issues tab.
 
-## Acknowledgement
-
-The spell checking feature has been funded through through [NGI Mobifree Fund](https://nlnet.nl/mobifree), a fund established by [NLnet](https://nlnet.nl) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu) program. Learn more at the [NLnet project page](https://nlnet.nl/project/UnexpectedKeyboard).
-
-[<img src="https://nlnet.nl/logo/banner.png" alt="NLnet foundation logo" width="20%" />](https://nlnet.nl)
+If you wish to contribute to the core app, do so at https://github.com/Julow/Unexpected-Keyboard, but remember to honor their AI policy.
