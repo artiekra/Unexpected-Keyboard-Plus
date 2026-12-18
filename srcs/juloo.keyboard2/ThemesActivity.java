@@ -57,17 +57,18 @@ public class ThemesActivity extends ThemeUiActivity
     if (_list == null || _prefs == null)
       return;
     _list.removeAllViews();
-    ThemePalette selected = ThemeStore.resolve(_prefs, null);
+    String selected_id = ThemeStore.selectedId(_prefs);
     List<ThemePalette> custom = ThemeStore.loadCustom(_prefs);
     if (!custom.isEmpty())
     {
       add_section(R.string.theme_section_custom);
       for (ThemePalette p : custom)
-        add_card(p, selected);
+        add_card(p, selected_id);
     }
     add_section(R.string.theme_section_builtin);
+    add_system_card(selected_id);
     for (ThemePalette p : ThemeStore.builtinThemes(this))
-      add_card(p, selected);
+      add_card(p, selected_id);
   }
 
   private void add_section(int title_res)
@@ -78,8 +79,30 @@ public class ThemesActivity extends ThemeUiActivity
     _list.addView(section);
   }
 
-  private void add_card(final ThemePalette palette,
-      final ThemePalette selected)
+  private void add_system_card(String selected_id)
+  {
+    View card = _inflater.inflate(R.layout.theme_system_card, _list, false);
+    ImageView check = (ImageView)card.findViewById(R.id.theme_selected);
+    boolean is_selected = ThemeStore.SYSTEM_THEME_ID.equals(selected_id);
+    check.setVisibility(is_selected ? View.VISIBLE : View.GONE);
+    card.setOnClickListener(new View.OnClickListener()
+    {
+      public void onClick(View _v)
+      {
+        select_system();
+      }
+    });
+    _list.addView(card);
+  }
+
+  private void select_system()
+  {
+    ThemeStore.selectSystem(_prefs);
+    copy_prefs();
+    refresh_list();
+  }
+
+  private void add_card(final ThemePalette palette, final String selected_id)
   {
     View card = _inflater.inflate(R.layout.theme_card, _list, false);
     ThemePreviewView preview =
@@ -88,7 +111,7 @@ public class ThemesActivity extends ThemeUiActivity
     TextView name = (TextView)card.findViewById(R.id.theme_name);
     name.setText(ThemeStore.displayName(this, palette));
     ImageView check = (ImageView)card.findViewById(R.id.theme_selected);
-    boolean is_selected = palette.id.equals(selected.id);
+    boolean is_selected = palette.id.equals(selected_id);
     check.setVisibility(is_selected ? View.VISIBLE : View.GONE);
     ImageButton edit = (ImageButton)card.findViewById(R.id.theme_edit);
     ImageButton delete = (ImageButton)card.findViewById(R.id.theme_delete);

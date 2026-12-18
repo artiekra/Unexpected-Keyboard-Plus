@@ -71,7 +71,8 @@ public class ThemeEditorActivity extends ThemeUiActivity
     else
     {
       _theme_id = ThemeStore.newCustomId();
-      _colors = ThemeStore.seedColors(ThemeStore.resolve(_prefs, null));
+      _colors = ThemeStore.seedColors(
+          ThemeStore.resolve(getResources(), _prefs, null));
     }
     setContentView(R.layout.theme_editor);
     int title_res = _is_edit ? R.string.theme_edit_title
@@ -167,8 +168,7 @@ public class ThemeEditorActivity extends ThemeUiActivity
       return;
     }
     _name_edit.setError(null);
-    boolean was_selected = _theme_id.equals(
-        _prefs.getString(ThemeStore.PREF_KEY, "clean_minimal_light"));
+    boolean was_selected = ThemeStore.selectedId(_prefs).equals(_theme_id);
     ThemePalette palette = ThemeStore.createCustom(_theme_id, name, _colors);
     ThemeStore.upsertCustom(_prefs, palette);
     if (!_is_edit || was_selected)

@@ -190,7 +190,7 @@ public final class Config
     characterSize =
       _prefs.getFloat("character_size", 1.15f)
       * characterSizeScale;
-    themePalette = ThemeStore.resolve(_prefs, null);
+    themePalette = ThemeStore.resolve(res, _prefs, null);
     theme = themePalette.baseStyleRes;
     themeSignature = themePalette.signature();
     autocapitalisation = _prefs.getBoolean("autocapitalisation", true);

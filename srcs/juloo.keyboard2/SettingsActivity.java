@@ -103,8 +103,13 @@ public class SettingsActivity extends PreferenceActivity
     try
     {
       SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
-      ThemePalette palette = ThemeStore.resolve(prefs, null);
-      pref.setSummary(ThemeStore.displayName(this, palette));
+      String selected = ThemeStore.selectedId(prefs);
+      ThemePalette palette = ThemeStore.resolve(getResources(), prefs, null);
+      if (ThemeStore.SYSTEM_THEME_ID.equals(selected))
+        pref.setSummary(getString(R.string.pref_theme_system_summary,
+              ThemeStore.displayName(this, palette)));
+      else
+        pref.setSummary(ThemeStore.displayName(this, palette));
     }
     catch (Exception _e)
     {

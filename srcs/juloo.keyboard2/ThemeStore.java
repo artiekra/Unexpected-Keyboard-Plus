@@ -2,6 +2,8 @@ package juloo.keyboard2;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -15,6 +17,7 @@ public final class ThemeStore
 {
   public static final String PREF_KEY = "theme";
   public static final String PREF_CUSTOM = "custom_themes";
+  public static final String SYSTEM_THEME_ID = "system";
 
   private static final String[] COLOR_KEYS = {
     "keyboard", "key", "pressed", "action", "space", "border", "label",
@@ -212,43 +215,114 @@ public final class ThemeStore
   }
 
   /**
-   * Resolves a stored theme value ("clean_minimal_light", "warm_paper_light",
-   * "true_black_oled", "warm_charcoal_dark", "dark", "custom:<id>").
-   * Legacy "white" maps to Clean Minimal Light and legacy "black" maps to
-   * True Black OLED. If themeValue is null, reads the "theme" preference.
-   * Unknown or missing values fall back to Clean Minimal Light.
+   * Returns the normalized stored theme preference. Missing, empty or
+   * malformed values default to the system theme. Legacy "white" and "black"
+   * map to their built-in replacements. Known built-ins, "system" and
+   * "custom:<id>" are preserved.
    */
-  public static ThemePalette resolve(SharedPreferences prefs, String themeValue)
+  public static String selectedId(SharedPreferences prefs)
   {
-    if (themeValue == null && prefs != null)
+    String value = null;
+    if (prefs != null)
     {
       try
       {
-        themeValue = prefs.getString(PREF_KEY, "clean_minimal_light");
+        value = prefs.getString(PREF_KEY, null);
       }
       catch (Exception _e)
       {
-        themeValue = "clean_minimal_light";
+        value = null;
       }
     }
-    if (themeValue == null)
-      themeValue = "clean_minimal_light";
-    if ("white".equals(themeValue))
-      themeValue = "clean_minimal_light";
-    else if ("black".equals(themeValue))
-      themeValue = "true_black_oled";
-    ThemePalette builtin = builtin_by_id(themeValue);
+    return normalize_theme_id(value);
+  }
+
+  private static String normalize_theme_id(String value)
+  {
+    if (value == null || value.length() == 0)
+      return SYSTEM_THEME_ID;
+    if ("white".equals(value))
+      return "clean_minimal_light";
+    if ("black".equals(value))
+      return "true_black_oled";
+    switch (value)
+    {
+      case SYSTEM_THEME_ID:
+      case "clean_minimal_light":
+      case "warm_paper_light":
+      case "true_black_oled":
+      case "warm_charcoal_dark":
+      case "dark":
+        return value;
+      default:
+        if (value.startsWith("custom:") && value.length() > "custom:".length())
+          return value;
+        return SYSTEM_THEME_ID;
+    }
+  }
+
+  private static boolean is_night_mode(Resources res)
+  {
+    try
+    {
+      if (res == null)
+        res = Resources.getSystem();
+      if (res == null)
+        return false;
+      return (res.getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+        == Configuration.UI_MODE_NIGHT_YES;
+    }
+    catch (Exception _e)
+    {
+      return false;
+    }
+  }
+
+  /**
+   * Resolves a stored theme value ("system", "clean_minimal_light",
+   * "warm_paper_light", "true_black_oled", "warm_charcoal_dark", "dark",
+   * "custom:<id>"). Legacy "white" maps to Clean Minimal Light and legacy
+   * "black" maps to True Black OLED. If themeValue is null, reads the "theme"
+   * preference. "system" follows the device light/dark mode using the
+   * supplied Resources (or system resources when null).
+   */
+  public static ThemePalette resolve(Resources res, SharedPreferences prefs,
+      String themeValue)
+  {
+    String id = themeValue == null ? selectedId(prefs)
+      : normalize_theme_id(themeValue);
+    if (SYSTEM_THEME_ID.equals(id))
+      return is_night_mode(res) ? dark() : clean_minimal_light();
+    ThemePalette builtin = builtin_by_id(id);
     if (builtin != null)
       return builtin;
-    if (themeValue.startsWith("custom:") && prefs != null)
+    if (id.startsWith("custom:") && prefs != null)
     {
-      for (ThemePalette p : loadCustom(prefs))
+      try
       {
-        if (themeValue.equals(p.id))
-          return p;
+        for (ThemePalette p : loadCustom(prefs))
+        {
+          if (id.equals(p.id))
+            return p;
+        }
+      }
+      catch (Exception _e)
+      {
       }
     }
     return clean_minimal_light();
+  }
+
+  public static ThemePalette resolve(SharedPreferences prefs, String themeValue)
+  {
+    return resolve(null, prefs, themeValue);
+  }
+
+  public static void selectSystem(SharedPreferences prefs)
+  {
+    if (prefs == null)
+      return;
+    prefs.edit().putString(PREF_KEY, SYSTEM_THEME_ID).apply();
   }
 
   public static String newCustomId()
@@ -298,7 +372,7 @@ public final class ThemeStore
     saveCustom(prefs, list);
   }
 
-  /** Removes a custom theme; if selected, switches to Clean Minimal Light. */
+  /** Removes a custom theme; if selected, switches to the system theme. */
   public static boolean deleteCustom(SharedPreferences prefs, String id)
   {
     if (prefs == null || id == null)
@@ -316,9 +390,9 @@ public final class ThemeStore
     if (removed)
     {
       saveCustom(prefs, list);
-      String selected = prefs.getString(PREF_KEY, "clean_minimal_light");
+      String selected = selectedId(prefs);
       if (id.equals(selected))
-        prefs.edit().putString(PREF_KEY, "clean_minimal_light").apply();
+        prefs.edit().putString(PREF_KEY, SYSTEM_THEME_ID).apply();
     }
     return removed;
   }

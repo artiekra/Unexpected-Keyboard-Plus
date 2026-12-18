@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="theme_system_name">System theme</string>
+  <string name="theme_system_summary">Follows device light/dark appearance</string>
+  <string name="pref_theme_system_summary">System theme (%1$s)</string>
+</resources>
