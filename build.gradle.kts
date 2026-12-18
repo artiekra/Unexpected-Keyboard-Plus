@@ -30,8 +30,8 @@ android {
     applicationId = "org.artiekra.unexpectedkeyboard.plus"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 1
-    versionName = "1.0.0"
+    versionCode = 2
+    versionName = "1.1.0"
     vectorDrawables.generatedDensities() // Reproducibility
     externalNativeBuild {
       ndkBuild {
@@ -123,8 +123,9 @@ android {
 // This raises an error with an informative message instead of the confusing
 // ndk-build errors that occur when submodules are not initialized.
 gradle.projectsEvaluated {
-  if (!file("vendor/cdict/java").exists())
-    throw GradleException("Git submodules not initialized. Run 'git submodule update --init'")
+  if (!file("vendor/cdict/java").exists()
+      || !file("vendor/whisper.cpp/include/whisper.h").exists())
+    throw GradleException("Git submodules not initialized. Run 'git submodule update --init --recursive'")
 }
 
 val buildKeyboardFont by tasks.registering(Exec::class) {
