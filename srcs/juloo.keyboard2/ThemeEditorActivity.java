@@ -168,7 +168,7 @@ public class ThemeEditorActivity extends ThemeUiActivity
     }
     _name_edit.setError(null);
     boolean was_selected = _theme_id.equals(
-        _prefs.getString(ThemeStore.PREF_KEY, "white"));
+        _prefs.getString(ThemeStore.PREF_KEY, "clean_minimal_light"));
     ThemePalette palette = ThemeStore.createCustom(_theme_id, name, _colors);
     ThemeStore.upsertCustom(_prefs, palette);
     if (!_is_edit || was_selected)

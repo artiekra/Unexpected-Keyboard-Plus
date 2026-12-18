@@ -67,7 +67,7 @@ public class Keyboard2View extends View
     super(context, attrs);
     _config = Config.globalConfig();
     ThemePalette palette = (_config != null && _config.themePalette != null)
-      ? _config.themePalette : ThemeStore.resolve(null, "white");
+      ? _config.themePalette : ThemeStore.resolve(null, "clean_minimal_light");
     _theme = new Theme(getContext(), palette);
     _pointers = new Pointers(this, _config);
     refresh_navigation_bar(context);

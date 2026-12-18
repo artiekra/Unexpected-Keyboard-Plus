@@ -113,8 +113,20 @@ public final class ThemePalette
    */
   public static ThemePalette custom(String id, String name, int[] colors)
   {
+    return from_colors(id, name, false, R.style.CleanMinimalLight, colors);
+  }
+
+  /** Builds a built-in palette using the same derivation rules as custom. */
+  static ThemePalette builtin(String id, int base_style_res, int[] colors)
+  {
+    return from_colors(id, null, true, base_style_res, colors);
+  }
+
+  private static ThemePalette from_colors(String id, String name,
+      boolean is_built_in, int base_style_res, int[] colors)
+  {
     if (colors == null || colors.length < CUSTOM_COLOR_COUNT)
-      throw new IllegalArgumentException("A custom theme needs 9 colors");
+      throw new IllegalArgumentException("A theme needs 9 colors");
     int[] c = new int[CUSTOM_COLOR_COUNT];
     for (int i = 0; i < c.length; i++)
       c[i] = opaque(colors[i]);
@@ -131,7 +143,7 @@ public final class ThemePalette
     boolean light = luminance(keyboard) > 0.55f;
     int shadow_color = pure_black ? 0x00000000 : (light ? 0x1F000000 : 0x55000000);
     float shadow_offset = pure_black ? 0f : (light ? 1.5f : 2f);
-    return new ThemePalette(id, name, false, R.style.White,
+    return new ThemePalette(id, name, is_built_in, base_style_res,
         keyboard, key, pressed, action, space,
         label, label, accent, accent, sublabel,
         border, border, border, border,

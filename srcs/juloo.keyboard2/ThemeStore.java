@@ -35,25 +35,49 @@ public final class ThemeStore
     if (_builtins != null)
       return _builtins;
     List<ThemePalette> list = new ArrayList<ThemePalette>();
-    list.add(white());
+    list.add(clean_minimal_light());
+    list.add(warm_paper_light());
+    list.add(true_black_oled());
+    list.add(warm_charcoal_dark());
     list.add(dark());
-    list.add(black());
     _builtins = list;
     return _builtins;
   }
 
-  static ThemePalette white()
+  static ThemePalette clean_minimal_light()
   {
-    return new ThemePalette("white", null, true, R.style.White,
-        0xFFD3D5D8, 0xFFFFFFFF, 0xFFDDE1E5, 0xFFF3F4F6, 0xFFFAFAFA,
-        0xFF1F2328, 0xFF1F2328, 0xFF1A73E8, 0xFF188038, 0xFF6E747C,
-        0xFFE3E5E8, 0xFFE3E5E8, 0xFFCFD2D6, 0xFFCFD2D6,
-        0x1F000000, 1.5f,
-        0.75f, 0.75f, 0.75f, 0.75f,
-        0.25f, 0.5f,
-        0xFFD3D5D8, true,
-        0xFFD3D5D8, 0xFF1F2328, 0xFFD3D5D8, 0xFF1F2328,
-        0xFFFFFFFF, 0xFFD3D5D8, 10f);
+    return ThemePalette.builtin("clean_minimal_light",
+        R.style.CleanMinimalLight, new int[] {
+          0xFFE8ECF1, 0xFFFFFFFF, 0xFFDCE3EC, 0xFFDFE4EC, 0xFFFFFFFF,
+          0xFFE8ECF1, 0xFF1B1F26, 0xFF7D8696, 0xFF4F6EF7
+        });
+  }
+
+  static ThemePalette warm_paper_light()
+  {
+    return ThemePalette.builtin("warm_paper_light",
+        R.style.WarmPaperLight, new int[] {
+          0xFFECE7DF, 0xFFFBF9F5, 0xFFE2DBD1, 0xFFE5DFD6, 0xFFFBF9F5,
+          0xFFECE7DF, 0xFF2B2623, 0xFF837A72, 0xFF7C62B8
+        });
+  }
+
+  static ThemePalette true_black_oled()
+  {
+    return ThemePalette.builtin("true_black_oled",
+        R.style.TrueBlackOled, new int[] {
+          0xFF000000, 0xFF212125, 0xFF32323A, 0xFF141416, 0xFF212125,
+          0xFF000000, 0xFFF2F2F7, 0xFF6A6A73, 0xFF7AA2F7
+        });
+  }
+
+  static ThemePalette warm_charcoal_dark()
+  {
+    return ThemePalette.builtin("warm_charcoal_dark",
+        R.style.WarmCharcoalDark, new int[] {
+          0xFF181615, 0xFF262220, 0xFF38322F, 0xFF1F1C1B, 0xFF262220,
+          0xFF181615, 0xFFEDE7E0, 0xFF7E7670, 0xFFA48FD8
+        });
   }
 
   static ThemePalette dark()
@@ -68,20 +92,6 @@ public final class ThemeStore
         0xFF111316, false,
         0xFF111316, 0xFFF5F6F8, 0xFF111316, 0xFFF5F6F8,
         0xFF23262B, 0xFF111316, 10f);
-  }
-
-  static ThemePalette black()
-  {
-    return new ThemePalette("black", null, true, R.style.Black,
-        0xFF000000, 0xFF101114, 0xFF24272C, 0xFF0A0B0D, 0xFF121316,
-        0xFFFFFFFF, 0xFFFFFFFF, 0xFF8AB4F8, 0xFF81C995, 0xFF8C9198,
-        0xFF1F2226, 0xFF1F2226, 0xFF000000, 0xFF000000,
-        0x00000000, 0f,
-        0.75f, 0.75f, 0.75f, 0.75f,
-        0.25f, 0.5f,
-        0xFF000000, false,
-        0xFF000000, 0xFFFFFFFF, 0xFF000000, 0xFFFFFFFF,
-        0xFF101114, 0xFF000000, 10f);
   }
 
   public static List<ThemePalette> loadCustom(SharedPreferences prefs)
@@ -192,17 +202,21 @@ public final class ThemeStore
       return null;
     switch (id)
     {
-      case "white": return white();
+      case "clean_minimal_light": return clean_minimal_light();
+      case "warm_paper_light": return warm_paper_light();
+      case "true_black_oled": return true_black_oled();
+      case "warm_charcoal_dark": return warm_charcoal_dark();
       case "dark": return dark();
-      case "black": return black();
       default: return null;
     }
   }
 
   /**
-   * Resolves a stored theme value ("white", "dark", "black", "custom:<id>").
-   * If themeValue is null, reads the "theme" preference. Unknown or missing
-   * values fall back to the built-in White theme.
+   * Resolves a stored theme value ("clean_minimal_light", "warm_paper_light",
+   * "true_black_oled", "warm_charcoal_dark", "dark", "custom:<id>").
+   * Legacy "white" maps to Clean Minimal Light and legacy "black" maps to
+   * True Black OLED. If themeValue is null, reads the "theme" preference.
+   * Unknown or missing values fall back to Clean Minimal Light.
    */
   public static ThemePalette resolve(SharedPreferences prefs, String themeValue)
   {
@@ -210,15 +224,19 @@ public final class ThemeStore
     {
       try
       {
-        themeValue = prefs.getString(PREF_KEY, "white");
+        themeValue = prefs.getString(PREF_KEY, "clean_minimal_light");
       }
       catch (Exception _e)
       {
-        themeValue = "white";
+        themeValue = "clean_minimal_light";
       }
     }
     if (themeValue == null)
-      themeValue = "white";
+      themeValue = "clean_minimal_light";
+    if ("white".equals(themeValue))
+      themeValue = "clean_minimal_light";
+    else if ("black".equals(themeValue))
+      themeValue = "true_black_oled";
     ThemePalette builtin = builtin_by_id(themeValue);
     if (builtin != null)
       return builtin;
@@ -230,7 +248,7 @@ public final class ThemeStore
           return p;
       }
     }
-    return white();
+    return clean_minimal_light();
   }
 
   public static String newCustomId()
@@ -280,7 +298,7 @@ public final class ThemeStore
     saveCustom(prefs, list);
   }
 
-  /** Removes a custom theme; if it was selected, switches back to White. */
+  /** Removes a custom theme; if selected, switches to Clean Minimal Light. */
   public static boolean deleteCustom(SharedPreferences prefs, String id)
   {
     if (prefs == null || id == null)
@@ -298,9 +316,9 @@ public final class ThemeStore
     if (removed)
     {
       saveCustom(prefs, list);
-      String selected = prefs.getString(PREF_KEY, "white");
+      String selected = prefs.getString(PREF_KEY, "clean_minimal_light");
       if (id.equals(selected))
-        prefs.edit().putString(PREF_KEY, "white").apply();
+        prefs.edit().putString(PREF_KEY, "clean_minimal_light").apply();
     }
     return removed;
   }
@@ -316,7 +334,7 @@ public final class ThemeStore
   public static int[] seedColors(ThemePalette palette)
   {
     if (palette == null)
-      palette = white();
+      palette = clean_minimal_light();
     return new int[] {
       palette.colorKeyboard,
       palette.colorKey,
@@ -333,14 +351,23 @@ public final class ThemeStore
   public static CharSequence displayName(Context context, ThemePalette palette)
   {
     if (palette == null)
-      palette = white();
+      palette = clean_minimal_light();
     if (palette.isBuiltIn)
     {
       switch (palette.id)
       {
-        case "dark": return context.getString(R.string.pref_theme_e_dark);
-        case "black": return context.getString(R.string.pref_theme_e_black);
-        default: return context.getString(R.string.pref_theme_e_white);
+        case "clean_minimal_light":
+          return context.getString(R.string.pref_theme_e_clean_minimal_light);
+        case "warm_paper_light":
+          return context.getString(R.string.pref_theme_e_warm_paper_light);
+        case "true_black_oled":
+          return context.getString(R.string.pref_theme_e_true_black_oled);
+        case "warm_charcoal_dark":
+          return context.getString(R.string.pref_theme_e_warm_charcoal_dark);
+        case "dark":
+          return context.getString(R.string.pref_theme_e_dark);
+        default:
+          return context.getString(R.string.pref_theme_e_clean_minimal_light);
       }
     }
     if (palette.name != null && palette.name.length() > 0)

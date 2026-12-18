@@ -71,6 +71,10 @@
     <string name="pref_character_size_summary">Size of characters displayed on the keyboard (%.2fx)</string>
     <string name="pref_theme">Theme</string>
     <string name="pref_theme_e_system">System settings</string>
+    <string name="pref_theme_e_clean_minimal_light">Clean Minimal Light</string>
+    <string name="pref_theme_e_warm_paper_light">Warm Paper Light</string>
+    <string name="pref_theme_e_true_black_oled">True Black OLED</string>
+    <string name="pref_theme_e_warm_charcoal_dark">Warm Charcoal Dark</string>
     <string name="pref_theme_e_dark">Dark</string>
     <string name="pref_theme_e_light">Light</string>
     <string name="pref_theme_e_black">AMOLED Black</string>

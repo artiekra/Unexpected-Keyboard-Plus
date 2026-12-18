@@ -97,7 +97,7 @@ public class SettingsActivity extends PreferenceActivity
     }
     catch (Exception _e)
     {
-      pref.setSummary(R.string.pref_theme_e_white);
+      pref.setSummary(R.string.pref_theme_e_clean_minimal_light);
     }
   }
 
