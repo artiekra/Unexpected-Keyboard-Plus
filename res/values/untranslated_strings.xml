@@ -2,5 +2,5 @@
 <resources>
   <!-- String constants that should not be translated.
        It is mostly meant to silence the linter checks. -->
-  <string name="launcher_repo_url">https://github.com/Julow/Unexpected-Keyboard</string>
+  <string name="launcher_repo_url">https://github.com/artiekra/Unexpected-Keyboard-Plus</string>
 </resources>

@@ -19,8 +19,6 @@
   <color name="ui_text_disabled">#5C6678</color>
   <color name="ui_ripple">#338AB4F8</color>
   <color name="ui_ripple_on_accent">#400B1B33</color>
-  <color name="ui_hero_start">#1B2638</color>
-  <color name="ui_hero_end">#191D24</color>
   <color name="ui_status_bar_legacy">#0B0D11</color>
   <color name="ui_nav_bar_legacy">#0B0D11</color>
 </resources>

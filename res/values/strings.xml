@@ -151,7 +151,7 @@
     <string name="key_action_send">Send</string>
     <string name="launcher_title">Unexpected Keyboard Plus</string>
     <string name="launcher_subtitle">A lightweight, private virtual keyboard</string>
-    <string name="launcher_settings">Open settings</string>
+    <string name="launcher_settings">Keyboard settings</string>
     <string name="launcher_button_imesettings">Enable keyboard</string>
     <string name="launcher_button_imepicker">Select keyboard</string>
     <string name="launcher_button_dictionaries">Install dictionaries</string>

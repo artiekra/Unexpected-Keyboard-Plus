@@ -19,8 +19,6 @@
   <color name="ui_text_disabled">#9AA3B2</color>
   <color name="ui_ripple">#332563EB</color>
   <color name="ui_ripple_on_accent">#40FFFFFF</color>
-  <color name="ui_hero_start">#E7F0FF</color>
-  <color name="ui_hero_end">#FFFFFF</color>
   <!-- Used before API 23/27 can draw dark system bar icons -->
   <color name="ui_status_bar_legacy">#1F2937</color>
   <color name="ui_nav_bar_legacy">#1F2937</color>

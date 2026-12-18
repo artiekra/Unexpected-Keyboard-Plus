@@ -29,10 +29,8 @@
           android:text="@string/launcher_subtitle"/>
     </LinearLayout>
 
-    <!-- Hero / primary actions -->
-    <LinearLayout
-        style="@style/launcher_card"
-        android:background="@drawable/bg_hero_card">
+    <!-- Primary actions -->
+    <LinearLayout style="@style/launcher_card">
       <TextView
           style="@style/launcher_body"
           android:text="@string/launcher_description"/>
@@ -46,43 +44,56 @@
           android:onClick="launch_imepicker"/>
     </LinearLayout>
 
-    <!-- Gesture animations: single row, no character hints -->
-    <LinearLayout style="@style/anim_box">
-      <FrameLayout
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:gravity="center">
-        <ImageView
-            style="@style/anim"
-            android:id="@+id/launcher_anim_swipe"
-            android:background="@drawable/doc_key_u"
-            android:src="@drawable/doc_anim_swipe"/>
-      </FrameLayout>
-      <FrameLayout
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:layout_marginStart="8dp"
-          android:gravity="center">
-        <ImageView
-            style="@style/anim"
-            android:id="@+id/launcher_anim_circle"
-            android:background="@drawable/doc_key_g"
-            android:src="@drawable/doc_anim_circle"/>
-      </FrameLayout>
-      <FrameLayout
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:layout_marginStart="8dp"
-          android:gravity="center">
-        <ImageView
-            style="@style/anim"
-            android:id="@+id/launcher_anim_round_trip"
-            android:background="@drawable/doc_key_g"
-            android:src="@drawable/doc_anim_round_trip"/>
-      </FrameLayout>
+    <!-- Gesture examples + try it here -->
+    <LinearLayout style="@style/launcher_card">
+      <LinearLayout style="@style/anim_box">
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+          <ImageView
+              style="@style/anim"
+              android:id="@+id/launcher_anim_swipe"
+              android:background="@drawable/doc_key_u"
+              android:src="@drawable/doc_anim_swipe"/>
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:gravity="center">
+          <ImageView
+              style="@style/anim"
+              android:id="@+id/launcher_anim_circle"
+              android:background="@drawable/doc_key_g"
+              android:src="@drawable/doc_anim_circle"/>
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:gravity="center">
+          <ImageView
+              style="@style/anim"
+              android:id="@+id/launcher_anim_round_trip"
+              android:background="@drawable/doc_key_g"
+              android:src="@drawable/doc_anim_round_trip"/>
+        </FrameLayout>
+      </LinearLayout>
+      <TextView
+          android:id="@+id/launcher_tryhere_text"
+          style="@style/launcher_section_label"
+          android:layout_marginTop="16dp"
+          android:text="@string/launcher_tryhere"/>
+      <EditText
+          android:id="@+id/launcher_tryhere_area"
+          style="@style/launcher_input"
+          android:inputType="text"
+          android:hint="@string/launcher_tryhere_hint"
+          android:importantForAutofill="no"/>
     </LinearLayout>
 
     <!-- Settings entry point -->
@@ -95,20 +106,6 @@
         android:drawableStart="@drawable/ic_settings_button"
         android:drawablePadding="8dp"
         android:onClick="openSettings"/>
-
-    <!-- Try it here -->
-    <LinearLayout style="@style/launcher_card">
-      <TextView
-          android:id="@+id/launcher_tryhere_text"
-          style="@style/launcher_section_label"
-          android:text="@string/launcher_tryhere"/>
-      <EditText
-          android:id="@+id/launcher_tryhere_area"
-          style="@style/launcher_input"
-          android:inputType="text"
-          android:hint="@string/launcher_tryhere_hint"
-          android:importantForAutofill="no"/>
-    </LinearLayout>
 
     <!-- Footer -->
     <LinearLayout style="@style/launcher_card">
