@@ -3,6 +3,7 @@
   <Preference android:key="nav_layout" android:title="@string/pref_category_layout" android:icon="@drawable/ic_settings_layout"/>
   <Preference android:key="nav_suggestions" android:title="@string/pref_category_suggestions" android:icon="@drawable/ic_settings_suggestions"/>
   <Preference android:key="nav_typing" android:title="@string/pref_category_typing" android:icon="@drawable/ic_settings_typing"/>
+  <Preference android:key="nav_voice_typing" android:title="@string/pref_category_voice" android:icon="@drawable/ic_settings_voice"/>
   <Preference android:key="nav_behavior" android:title="@string/pref_category_behavior" android:icon="@drawable/ic_settings_behavior"/>
   <Preference android:key="nav_style" android:title="@string/pref_category_style" android:icon="@drawable/ic_settings_style"/>
   <Preference android:key="nav_clipboard" android:title="@string/pref_category_clipboard" android:icon="@drawable/ic_settings_clipboard"/>

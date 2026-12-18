@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
+import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceScreen;
@@ -17,6 +18,9 @@ import java.util.List;
 import java.util.Locale;
 import juloo.keyboard2.dict.DictionaryDownloader;
 import juloo.keyboard2.dict.DictionaryMapping;
+import juloo.keyboard2.voice.VoiceSettings;
+import juloo.keyboard2.voice.WhisperModelStore;
+import juloo.keyboard2.voice.WhisperModels;
 
 public class SettingsActivity extends PreferenceActivity
 {
@@ -25,6 +29,7 @@ public class SettingsActivity extends PreferenceActivity
   static final String SCREEN_LAYOUT = "layout";
   static final String SCREEN_SUGGESTIONS = "suggestions";
   static final String SCREEN_TYPING = "typing";
+  static final String SCREEN_VOICE_TYPING = "voice_typing";
   static final String SCREEN_BEHAVIOR = "behavior";
   static final String SCREEN_STYLE = "style";
   static final String SCREEN_STYLE_ADVANCED = "style_advanced";
@@ -75,6 +80,7 @@ public class SettingsActivity extends PreferenceActivity
 
     update_foldable_preferences();
     update_theme_summary();
+    update_voice_summary();
     if (Build.VERSION.SDK_INT >= 33)
       BackCallbackRegistration.register(this);
   }
@@ -84,6 +90,7 @@ public class SettingsActivity extends PreferenceActivity
   {
     super.onResume();
     update_theme_summary();
+    update_voice_summary();
   }
 
   private void update_theme_summary()
@@ -102,6 +109,82 @@ public class SettingsActivity extends PreferenceActivity
     catch (Exception _e)
     {
       pref.setSummary(R.string.pref_theme_e_clean_minimal_light);
+    }
+  }
+
+  private void update_voice_summary()
+  {
+    if (!SCREEN_VOICE_TYPING.equals(_screen))
+      return;
+    try
+    {
+      SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+      WhisperModels.Model selected = WhisperModels.find(VoiceSettings.modelId(prefs));
+      Preference models_pref = findPreference("voice_models");
+      if (models_pref != null)
+      {
+        int installed_count = 0;
+        for (WhisperModels.Model model : WhisperModels.all())
+        {
+          if (WhisperModelStore.isInstalled(this, model.id))
+            installed_count++;
+        }
+        if (installed_count == 0)
+        {
+          models_pref.setSummary(R.string.pref_voice_models_summary_none);
+        }
+        else if (selected != null && WhisperModelStore.isInstalled(this, selected.id))
+        {
+          long size = WhisperModelStore.installedSize(this, selected.id);
+          if (size <= 0)
+            size = selected.sizeBytes;
+          models_pref.setSummary(getString(R.string.pref_voice_models_summary_installed,
+                installed_count, selected.label, VoiceModelsActivity.format_size(size)));
+        }
+        else
+        {
+          String selected_label = (selected != null) ? selected.label
+            : String.valueOf(VoiceSettings.modelId(prefs));
+          models_pref.setSummary(getString(R.string.pref_voice_models_summary_missing,
+                selected_label, installed_count));
+        }
+      }
+      Preference language_pref = findPreference("voice_language");
+      if (language_pref instanceof ListPreference)
+      {
+        ListPreference lp = (ListPreference)language_pref;
+        if (selected != null && selected.englishOnly)
+        {
+          lp.setSummary(R.string.pref_voice_language_forced_en);
+        }
+        else
+        {
+          String language = VoiceSettings.language(prefs);
+          CharSequence[] entries = lp.getEntries();
+          CharSequence[] values = lp.getEntryValues();
+          CharSequence summary = null;
+          if (entries != null && values != null)
+          {
+            int count = Math.min(entries.length, values.length);
+            for (int i = 0; i < count; i++)
+            {
+              if (String.valueOf(values[i]).equals(language))
+              {
+                summary = entries[i];
+                break;
+              }
+            }
+          }
+          if (summary != null)
+            lp.setSummary(summary);
+          else
+            lp.setSummary(R.string.pref_voice_language_e_auto);
+        }
+      }
+    }
+    catch (Exception _e)
+    {
+      // Preferences may be unavailable during direct boot.
     }
   }
 
@@ -131,6 +214,7 @@ public class SettingsActivity extends PreferenceActivity
       case SCREEN_LAYOUT: return R.xml.settings_layout;
       case SCREEN_SUGGESTIONS: return R.xml.settings_suggestions;
       case SCREEN_TYPING: return R.xml.settings_typing;
+      case SCREEN_VOICE_TYPING: return R.xml.settings_voice_typing;
       case SCREEN_BEHAVIOR: return R.xml.settings_behavior;
       case SCREEN_STYLE: return R.xml.settings_style;
       case SCREEN_STYLE_ADVANCED: return R.xml.settings_style_advanced;
@@ -150,6 +234,7 @@ public class SettingsActivity extends PreferenceActivity
       case SCREEN_LAYOUT: return R.string.pref_category_layout;
       case SCREEN_SUGGESTIONS: return R.string.pref_category_suggestions;
       case SCREEN_TYPING: return R.string.pref_category_typing;
+      case SCREEN_VOICE_TYPING: return R.string.pref_category_voice;
       case SCREEN_BEHAVIOR: return R.string.pref_category_behavior;
       case SCREEN_STYLE: return R.string.pref_category_style;
       case SCREEN_STYLE_ADVANCED: return R.string.pref_style_advanced_title;
@@ -172,6 +257,11 @@ public class SettingsActivity extends PreferenceActivity
       open_themes();
       return true;
     }
+    if ("voice_models".equals(key))
+    {
+      open_voice_models();
+      return true;
+    }
     if (key != null && key.startsWith("nav_") && key.length() > 4)
     {
       open_screen(key.substring(4));
@@ -183,6 +273,12 @@ public class SettingsActivity extends PreferenceActivity
   private void open_themes()
   {
     startActivity(new Intent(this, ThemesActivity.class));
+    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+  }
+
+  private void open_voice_models()
+  {
+    startActivity(new Intent(this, VoiceModelsActivity.class));
     overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
   }
 
