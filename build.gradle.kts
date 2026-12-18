@@ -1,5 +1,6 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import java.io.FileOutputStream
+import java.util.Properties
 
 plugins {
   id("com.android.application") version "8.13.2"
@@ -11,6 +12,14 @@ dependencies {
   implementation("androidx.core:core:1.16.0") // Version 1.17.0 available with sdk 36
   testImplementation("junit:junit:4.13.2")
 }
+
+val releaseSigningPropsFile = rootProject.file("release-signing.properties")
+val releaseSigningProps = Properties().also { props ->
+  if (releaseSigningPropsFile.isFile) {
+    releaseSigningPropsFile.inputStream().use { props.load(it) }
+  }
+}
+val hasEnvReleaseSigning = System.getenv("RELEASE_KEYSTORE") != null
 
 android {
   namespace = "juloo.keyboard2"
@@ -52,10 +61,8 @@ android {
   }
 
   signingConfigs {
-    // Debug builds will always be signed. If no environment variables are set, a default
-    // keystore will be initialized by the task initDebugKeystore and used. This keystore
-    // can be uploaded to GitHub secrets by following instructions in CONTRIBUTING.md
-    // in order to always receive correctly signed debug APKs from the CI.
+    // Debug builds are signed with the debug keystore. When no DEBUG_KEYSTORE is
+    // set, a default keystore is initialized by the initDebugKeystore task.
     named("debug") {
       storeFile = file(System.getenv("DEBUG_KEYSTORE") ?: "debug.keystore")
       storePassword = System.getenv("DEBUG_KEYSTORE_PASSWORD") ?: "debug0"
@@ -70,19 +77,25 @@ android {
         storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
         keyAlias = System.getenv("RELEASE_KEY_ALIAS")
         keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+      } else if (releaseSigningPropsFile.isFile) {
+        storeFile = releaseSigningProps.getProperty("storeFile")?.let { file(it) }
+        storePassword = releaseSigningProps.getProperty("storePassword")
+        keyAlias = releaseSigningProps.getProperty("keyAlias")
+        keyPassword = releaseSigningProps.getProperty("keyPassword")
       }
     }
   }
 
   buildTypes {
     named("release") {
-      // Keep R8/shrinking off to avoid memory/time spikes; sign with the debug
-      // keystore when no release keystore is provided so the APK is installable.
+      // Keep R8/shrinking off to avoid memory/time spikes. Use the release
+      // signing config when configured via env or local release-signing.properties;
+      // fall back to the debug keystore only when neither is present.
       isMinifyEnabled = false
       isShrinkResources = false
       isDebuggable = false
       resValue("string", "app_name", "@string/app_name_release")
-      signingConfig = if (System.getenv("RELEASE_KEYSTORE") != null) {
+      signingConfig = if (hasEnvReleaseSigning || releaseSigningPropsFile.isFile) {
         signingConfigs["release"]
       } else {
         signingConfigs["debug"]

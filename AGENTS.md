@@ -40,8 +40,20 @@ architecture, files, or commits match this tree.
   daemon; ndk-build runs with `-j1`. Avoid wasteful or unrelated tasks on
   this machine.
 - Release builds have R8/minification and resource shrinking disabled, are
-  non-debuggable, use `app_name_release`, and are signed with the debug
-  keystore unless `RELEASE_KEYSTORE` is set.
+  non-debuggable, and use `app_name_release`.
+- Release signing: `RELEASE_KEYSTORE`/`RELEASE_KEYSTORE_PASSWORD`/
+  `RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` env vars take precedence. If they
+  are unset and a root `release-signing.properties` file exists (ignored by
+  git), release builds use its `storeFile`, `storePassword`, `keyAlias`, and
+  `keyPassword`. Local releases use the persistent key outside the repo at
+  `/home/artiekra/.config/unexpected-keyboard-plus/release.keystore` with
+  config in `/home/artiekra/.config/unexpected-keyboard-plus/`. Only if
+  neither env nor properties are configured does release fall back to the
+  debug keystore.
+- Release certificate SHA-256 fingerprint:
+  `BD:0B:D3:99:DA:9B:54:3C:5E:7D:DC:8A:60:3C:14:D1:ED:B0:9E:03:9A:7E:18:9D:DC:89:05:F0:F6:44:A0:F5`.
+  Keep this key for future releases/F-Droid continuity and never commit the
+  keystore or signing properties.
 - The helper copies the APK to `Unexpected-Keyboard-Plus.apk` at the repo
   root. That file is a build artifact and must never be committed.
 - Initializing `vendor/cdict` and having OpenJDK 17 plus an Android SDK
