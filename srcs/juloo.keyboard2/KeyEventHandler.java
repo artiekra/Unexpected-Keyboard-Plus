@@ -558,8 +558,9 @@ public final class KeyEventHandler
   /** Implement autocorrect when enabled in the settings. */
   void handle_space_bar()
   {
-    if (_config.space_bar_auto_complete && _suggestions.count > 0
-        && _typedword.get().length() > 0
+    if (_config.space_bar_auto_complete && _config.suggestions_enabled
+        && _config.editor_config.should_show_candidates_view
+        && _suggestions.count > 0 && _typedword.get().length() > 0
         && !_suggestions.is_prediction
         && !_typedword.is_selection_not_empty()
         && _typedword.cursor_relative() == 0

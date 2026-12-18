@@ -51,6 +51,7 @@ public final class Suggestions
     if (!_enabled)
     {
       clear();
+      _callback.set_suggestions(this);
       return;
     }
     update_suggestions(_last_word);
@@ -63,7 +64,11 @@ public final class Suggestions
     _enabled = _config.editor_config.should_show_candidates_view
       && _config.suggestions_enabled;
     if (!_enabled)
+    {
+      clear();
+      _callback.set_suggestions(this);
       return;
+    }
     update_suggestions(_last_word);
     _callback.set_suggestions(this);
   }
