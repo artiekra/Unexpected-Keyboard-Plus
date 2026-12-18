@@ -18,7 +18,7 @@ android {
   ndkVersion = "27.0.12077973"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2.plus"
+    applicationId = "org.artiekra.unexpectedkeyboard.plus"
     minSdk = 21
     targetSdk { version = release(36) }
     versionCode = 1
