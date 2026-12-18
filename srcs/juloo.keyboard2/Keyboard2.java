@@ -30,6 +30,7 @@ import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.dict.DictionaryDownloader;
 import juloo.keyboard2.dict.DictionaryMapping;
+import juloo.keyboard2.dict.SupportedDictionaries;
 import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.suggestions.CandidatesView;
 import juloo.keyboard2.suggestions.Suggestions;
@@ -64,7 +65,9 @@ public class Keyboard2 extends InputMethodService
       {
         if (_destroyed || _config == null || _dictionaries == null)
           return;
-        refresh_current_dictionary();
+        // The download just finished; do not immediately restart a failed
+        // optional bigram download from inside this callback.
+        refresh_current_dictionary(false);
         if (_candidates_view != null)
           refresh_candidates_view();
       }
@@ -219,17 +222,27 @@ public class Keyboard2 extends InputMethodService
 
   private void refresh_current_dictionary()
   {
+    refresh_current_dictionary(true);
+  }
+
+  private void refresh_current_dictionary(boolean allow_bigram_download)
+  {
     DeviceLocales.Loc subtype = _config.device_locales.default_;
     String subtype_dict = (subtype != null) ? subtype.dictionary : null;
     String desired = DictionaryMapping.find_dictionary_for_layout(
         getResources(), _prefs, _config.get_current_layout(), subtype,
         Locale.getDefault());
     String dict_name = null;
+    String bigram_for = null;
     if (desired != null && _dictionaries.is_installed(desired))
     {
       if (!desired.equals(_dictionaries.get_selected(_config)))
         _dictionaries.set_selected(_config, desired);
       dict_name = desired;
+      if (allow_bigram_download
+          && SupportedDictionaries.get(getResources()).has_bigrams(desired)
+          && !_dictionaries.is_bigram_installed(desired))
+        bigram_for = desired;
     }
     else if (desired != null)
     {
@@ -246,6 +259,8 @@ public class Keyboard2 extends InputMethodService
         dict_name = subtype_dict;
     }
     _dictionaries.set_current_dictionary(_config, dict_name);
+    if (bigram_for != null)
+      DictionaryDownloader.ensure_installed(this, bigram_for, _dictionary_listener);
   }
 
   private void refresh_candidates_view()

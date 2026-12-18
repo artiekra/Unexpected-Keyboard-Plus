@@ -13,6 +13,7 @@ import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
 import juloo.keyboard2.prefs.ExtraKeysPreference;
 import juloo.keyboard2.prefs.LayoutsPreference;
+import juloo.keyboard2.suggestions.Bigrams;
 
 public final class Config
 {
@@ -89,6 +90,7 @@ public final class Config
   public DeviceLocales device_locales = null;
   public Cdict current_dictionary = null; // Might be 'null'.
   public Cdict emoji_dictionary = null; // Might be 'null'.
+  public Bigrams current_bigrams = null; // Might be 'null'.
   public String current_dictionary_name = null; // Internal name for the current dictionary
   public IKeyEventHandler handler;
   public boolean orientation_landscape = false;

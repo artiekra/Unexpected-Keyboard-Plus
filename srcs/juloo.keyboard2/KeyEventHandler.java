@@ -54,10 +54,11 @@ public final class KeyEventHandler
     _autocap.started(_config, ic);
     _typedword.started(_config, ic);
     _suggestions.started();
-    // Ensure suggestions reflect the actual initial word even when the editor
-    // didn't report any text before the cursor.
+    // Ensure suggestions reflect the actual initial word and previous word
+    // even when the editor didn't report any text before the cursor.
     _suggestions.currently_typed_word(
-        _typedword.is_selection_not_empty() ? "" : _typedword.get());
+        _typedword.is_selection_not_empty() ? "" : _typedword.get(),
+        _typedword.previous_word());
     _move_cursor_force_fallback =
       _config.editor_config.should_move_cursor_force_fallback;
     _last_action = null;
@@ -147,7 +148,8 @@ public final class KeyEventHandler
     String old = _typedword.get();
     int cur_rel = _typedword.cursor_relative();
     replace_surrounding_text(old.length() + cur_rel, -cur_rel, text);
-    last_replaced_word = old;
+    // A predicted word doesn't replace anything, backspace deletes normally.
+    last_replaced_word = (old.length() == 0) ? null : old;
     last_replacement_word_len = text.length();
     _next_last_action = LastAction.SUGGESTION_ENTERED;
   }
@@ -161,13 +163,14 @@ public final class KeyEventHandler
   @Override
   public void currently_typed_word(String word)
   {
-    _suggestions.currently_typed_word(word);
+    _suggestions.currently_typed_word(word, _typedword.previous_word());
   }
 
   public void dictionary_changed()
   {
     // Refresh the suggestions immediately after dictionary changed.
-    _suggestions.currently_typed_word(_typedword.get());
+    _suggestions.currently_typed_word(_typedword.get(),
+        _typedword.previous_word());
   }
 
   /** Update [_mods] to be consistent with the [mods], sending key events if
