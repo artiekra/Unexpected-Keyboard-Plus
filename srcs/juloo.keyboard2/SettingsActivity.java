@@ -13,6 +13,10 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
+import java.util.List;
+import java.util.Locale;
+import juloo.keyboard2.dict.DictionaryDownloader;
+import juloo.keyboard2.dict.DictionaryMapping;
 
 public class SettingsActivity extends PreferenceActivity
 {
@@ -216,10 +220,29 @@ public class SettingsActivity extends PreferenceActivity
 
   protected void onStop()
   {
+    SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
     DirectBootAwarePreferences
-      .copy_preferences_to_protected_storage(this,
-          getPreferenceManager().getSharedPreferences());
+      .copy_preferences_to_protected_storage(this, prefs);
     super.onStop();
+    auto_download_dictionaries(prefs);
+  }
+
+  /** Start downloading the dictionaries matching the configured layouts so
+      they are ready when the keyboard opens. */
+  private void auto_download_dictionaries(SharedPreferences prefs)
+  {
+    try
+    {
+      DeviceLocales locales = DeviceLocales.load(this);
+      List<String> dicts = DictionaryMapping.find_all_dictionaries(
+          getResources(), prefs, locales.default_, Locale.getDefault());
+      for (String dict_name : dicts)
+        DictionaryDownloader.ensure_installed(this, dict_name, null);
+    }
+    catch (Exception e)
+    {
+      Logs.exn("SettingsActivity: dictionary preload", e);
+    }
   }
 
   /** Isolated so API 33+ types are only loaded on compatible devices. */

@@ -44,10 +44,6 @@
           style="@style/launcher_secondary_button"
           android:text="@string/launcher_button_imepicker"
           android:onClick="launch_imepicker"/>
-      <Button
-          style="@style/launcher_secondary_button"
-          android:text="@string/launcher_button_dictionaries"
-          android:onClick="launch_dictionaries_activity"/>
     </LinearLayout>
 
     <!-- Gesture animations: single row, no character hints -->

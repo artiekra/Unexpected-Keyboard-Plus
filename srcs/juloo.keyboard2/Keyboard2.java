@@ -24,11 +24,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
-import juloo.keyboard2.dict.DictionariesActivity;
-import juloo.keyboard2.dict.DictionarySwitcher;
+import juloo.keyboard2.dict.DictionaryDownloader;
+import juloo.keyboard2.dict.DictionaryMapping;
 import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.suggestions.CandidatesView;
 import juloo.keyboard2.suggestions.Suggestions;
@@ -48,11 +49,26 @@ public class Keyboard2 extends InputMethodService
   private KeyboardData _localeTextLayout;
   /** Installed and current locales. */
   private Dictionaries _dictionaries;
+  private SharedPreferences _prefs;
+  private boolean _destroyed = false;
   private ViewGroup _emojiPane = null;
   private ViewGroup _clipboard_pane = null;
   private Handler _handler;
 
   private Config _config;
+
+  private final DictionaryDownloader.Listener _dictionary_listener =
+    new DictionaryDownloader.Listener()
+    {
+      public void on_dictionary_ready(String _dict_name)
+      {
+        if (_destroyed || _config == null || _dictionaries == null)
+          return;
+        refresh_current_dictionary();
+        if (_candidates_view != null)
+          refresh_candidates_view();
+      }
+    };
 
   private FoldStateTracker _foldStateTracker;
 
@@ -130,11 +146,11 @@ public class Keyboard2 extends InputMethodService
   public void onCreate()
   {
     super.onCreate();
-    SharedPreferences prefs = DirectBootAwarePreferences.get_shared_preferences(this);
+    _prefs = DirectBootAwarePreferences.get_shared_preferences(this);
     _handler = new Handler(getMainLooper());
     _foldStateTracker = new FoldStateTracker(this);
     _dictionaries = Dictionaries.instance(this);
-    Config.initGlobalConfig(prefs, getResources(),
+    Config.initGlobalConfig(_prefs, getResources(),
         _foldStateTracker.isUnfolded(), _dictionaries);
     _config = Config.globalConfig();
     Receiver recvr = this.new Receiver();
@@ -142,16 +158,18 @@ public class Keyboard2 extends InputMethodService
     _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions);
     KeyValue.Stateful._handler = recvr;
     _config.handler = _keyeventhandler;
-    prefs.registerOnSharedPreferenceChangeListener(this);
+    _prefs.registerOnSharedPreferenceChangeListener(this);
     Logs.set_debug_logs(getResources().getBoolean(R.bool.debug_logs));
     refreshSubtypeImm();
     create_keyboard_view();
+    refresh_current_dictionary();
     ClipboardHistoryService.on_startup(this, _keyeventhandler);
     _foldStateTracker.setChangedCallback(() -> { refresh_config(); });
   }
 
   @Override
   public void onDestroy() {
+    _destroyed = true;
     super.onDestroy();
 
     _foldStateTracker.close();
@@ -201,22 +219,33 @@ public class Keyboard2 extends InputMethodService
 
   private void refresh_current_dictionary()
   {
-    _config.should_show_dictionary_switch =
-      (_config.device_locales.installed.size() > 0);
-    String dict_name = _dictionaries.get_selected(_config);
-    if (dict_name == null)
-      dict_name = (_config.device_locales.default_ != null) ?
-        _config.device_locales.default_.dictionary : null;
+    DeviceLocales.Loc subtype = _config.device_locales.default_;
+    String subtype_dict = (subtype != null) ? subtype.dictionary : null;
+    String desired = DictionaryMapping.find_dictionary_for_layout(
+        getResources(), _prefs, _config.get_current_layout(), subtype,
+        Locale.getDefault());
+    String dict_name = null;
+    if (desired != null && _dictionaries.is_installed(desired))
+    {
+      if (!desired.equals(_dictionaries.get_selected(_config)))
+        _dictionaries.set_selected(_config, desired);
+      dict_name = desired;
+    }
+    else if (desired != null)
+    {
+      DictionaryDownloader.ensure_installed(this, desired, _dictionary_listener);
+    }
+    else
+    {
+      // No dictionary matches this layout: keep an already selected or
+      // current-subtype dictionary if it is available.
+      String selected = _dictionaries.get_selected(_config);
+      if (selected != null && _dictionaries.is_installed(selected))
+        dict_name = selected;
+      else if (subtype_dict != null && _dictionaries.is_installed(subtype_dict))
+        dict_name = subtype_dict;
+    }
     _dictionaries.set_current_dictionary(_config, dict_name);
-  }
-
-  /** Remember and apply the dictionary chosen by the user for the current
-      context. */
-  private void select_dictionary(String dict_name)
-  {
-    _dictionaries.set_selected(_config, dict_name);
-    refresh_current_dictionary();
-    refresh_candidates_view();
   }
 
   private void refresh_candidates_view()
@@ -418,17 +447,6 @@ public class Keyboard2 extends InputMethodService
     return true;
   }
 
-  public void launch_dictionaries_activity()
-  {
-    start_activity(DictionariesActivity.class);
-  }
-
-  /** Called from [onClick] attributes. */
-  public void launch_dictionaries_activity(View v)
-  {
-    launch_dictionaries_activity();
-  }
-
   void start_activity(Class cls)
   {
     Intent intent = new Intent(this, cls);
@@ -438,7 +456,7 @@ public class Keyboard2 extends InputMethodService
 
   /** Not static */
   public class Receiver implements KeyEventHandler.IReceiver,
-         KeyValue.Stateful.Symbol_provider, DictionarySwitcher.Callback
+         KeyValue.Stateful.Symbol_provider
   {
     public void handle_event_key(KeyValue.Event ev)
     {
@@ -538,7 +556,7 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case CHANGE_DICTIONARY:
-          new DictionarySwitcher(Keyboard2.this, _dictionaries, this).choose();
+          // Dictionaries now follow the selected layout automatically.
           break;
       }
     }
@@ -585,15 +603,6 @@ public class Keyboard2 extends InputMethodService
       return "";
     }
 
-    public void on_change_dictionary(String dict_name)
-    {
-      select_dictionary(dict_name);
-    }
-
-    public void launch_dictionaries_activity()
-    {
-      Keyboard2.this.launch_dictionaries_activity();
-    }
   }
 
   private IBinder getConnectionToken()

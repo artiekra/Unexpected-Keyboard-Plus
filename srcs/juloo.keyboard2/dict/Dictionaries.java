@@ -21,22 +21,25 @@ import juloo.keyboard2.Utils;
 /** Manage and load installed dictionaries. */
 public final class Dictionaries
 {
-  public static Dictionaries instance(Context ctx)
+  public static synchronized Dictionaries instance(Context ctx)
   {
     if (_instance == null)
     {
+      Context app = ctx.getApplicationContext();
+      if (app == null)
+        app = ctx;
       // Device protected storage so the installed dictionaries are known during
       // direct boot, when credential protected storage is locked.
       SharedPreferences prefs =
-        DirectBootAwarePreferences.get_protected_prefs(ctx, "dictionaries");
-      _instance = new Dictionaries(ctx, prefs);
+        DirectBootAwarePreferences.get_protected_prefs(app, "dictionaries");
+      _instance = new Dictionaries(app, prefs);
     }
     return _instance;
   }
 
   /** Load the given dictionary and set it as the current dictionary in
       [config]. If [name] is null, unset the current dictionary. */
-  public void set_current_dictionary(Config config, String name)
+  public synchronized void set_current_dictionary(Config config, String name)
   {
     config.current_dictionary_name = null;
     config.current_dictionary = null;
@@ -62,7 +65,7 @@ public final class Dictionaries
 
   /** Load an installed dictionary. Return [null] if the requested dictionary
       is not installed or the dictionary couldn't be loaded. */
-  public Cdict[] load(String dict_name)
+  public synchronized Cdict[] load(String dict_name)
   {
     if (_loaded_dictionaries.containsKey(dict_name))
       return _loaded_dictionaries.get(dict_name);
@@ -71,16 +74,24 @@ public final class Dictionaries
     return dict;
   }
 
-  public Set<String> get_installed() { return _installed_dictionaries; }
+  public synchronized Set<String> get_installed()
+  {
+    return new HashSet<String>(_installed_dictionaries);
+  }
+
+  public synchronized boolean is_installed(String dict_name)
+  {
+    return dict_name != null && _installed_dictionaries.contains(dict_name);
+  }
 
   /** The selected dictionary for the current layout. */
-  public String get_selected(Config config)
+  public synchronized String get_selected(Config config)
   {
     return _shared_prefs.getString(dict_selection_pref_name(config), null);
   }
 
   /** Set the dictionary returned by [get_selected()] for the current layout. */
-  public void set_selected(Config config, String dict_name)
+  public synchronized void set_selected(Config config, String dict_name)
   {
     _shared_prefs.edit()
       .putString(dict_selection_pref_name(config), dict_name)
@@ -91,8 +102,14 @@ public final class Dictionaries
   {
     FileOutputStream outp = _context.openFileOutput(dict_file_name(dict_name),
         Context.MODE_PRIVATE);
-    outp.write(data);
-    outp.close();
+    try
+    {
+      outp.write(data);
+    }
+    finally
+    {
+      outp.close();
+    }
     set_installed(dict_name);
   }
 
@@ -105,14 +122,14 @@ public final class Dictionaries
 
   /** Declare a dictionary as installed. A dictionary file must exist at the
       path returned by [get_install_location(dict_name)]. */
-  public void set_installed(String dict_name)
+  public synchronized void set_installed(String dict_name)
   {
     _installed_dictionaries.add(dict_name);
     _loaded_dictionaries.remove(dict_name);
     save();
   }
 
-  public void uninstall(String dict_name)
+  public synchronized void uninstall(String dict_name)
   {
     _context.deleteFile(dict_file_name(dict_name));
     _installed_dictionaries.remove(dict_name);
@@ -157,7 +174,7 @@ public final class Dictionaries
     catch (Cdict.ConstructionError e) { return null; }
   }
 
-  void save()
+  synchronized void save()
   {
     _shared_prefs.edit()
       .putStringSet(PREF_INSTALLED_DICTS, _installed_dictionaries)

@@ -54,6 +54,10 @@ public final class KeyEventHandler
     _autocap.started(_config, ic);
     _typedword.started(_config, ic);
     _suggestions.started();
+    // Ensure suggestions reflect the actual initial word even when the editor
+    // didn't report any text before the cursor.
+    _suggestions.currently_typed_word(
+        _typedword.is_selection_not_empty() ? "" : _typedword.get());
     _move_cursor_force_fallback =
       _config.editor_config.should_move_cursor_force_fallback;
     _last_action = null;
@@ -555,6 +559,8 @@ public final class KeyEventHandler
   void handle_space_bar()
   {
     if (_config.space_bar_auto_complete && _suggestions.count > 0
+        && _typedword.get().length() > 0
+        && !_suggestions.is_prediction
         && !_typedword.is_selection_not_empty()
         && _typedword.cursor_relative() == 0
         && _last_action == LastAction.OTHER)

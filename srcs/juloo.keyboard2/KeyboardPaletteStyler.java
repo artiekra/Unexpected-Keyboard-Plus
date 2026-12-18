@@ -17,15 +17,12 @@ public final class KeyboardPaletteStyler
 {
   private KeyboardPaletteStyler() {}
 
-  public static Drawable suggestion_item_background(Context context,
-      ThemePalette palette)
+  /** Subtle vertical separator color for the flat suggestion strip. */
+  public static int suggestion_divider_color(ThemePalette palette)
   {
-    GradientDrawable d = new GradientDrawable();
-    d.setShape(GradientDrawable.RECTANGLE);
-    d.setColor(palette.suggestionsBackground);
-    d.setCornerRadius(dp(context, palette.suggestionsBorderRadiusDp));
-    d.setStroke(Math.max(1, dp(context, 1f)), palette.colorKey);
-    return d;
+    int color = palette.colorSubLabel;
+    int alpha = Math.round(255 * 0.4f);
+    return (color & 0x00FFFFFF) | (alpha << 24);
   }
 
   public static void style_emoji_pane(ViewGroup pane, ThemePalette palette)

@@ -60,6 +60,17 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
     return -1;
   }
 
+  /** Read the user-configured layout list from preferences. Never returns
+      [null]. */
+  public static List<Layout> load_layouts(SharedPreferences prefs)
+  {
+    if (prefs == null)
+      return DEFAULT;
+    List<Layout> layouts =
+      load_from_preferences(KEY, prefs, DEFAULT, SERIALIZER);
+    return (layouts != null) ? layouts : DEFAULT;
+  }
+
   /** [null] for the "system" layout. */
   public static List<KeyboardData> load_from_preferences(Resources res, SharedPreferences prefs)
   {

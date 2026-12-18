@@ -5,51 +5,39 @@
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:orientation">horizontal</item>
-    <item name="android:gravity">end|center_vertical</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:paddingStart">@dimen/candidates_gap</item>
     <item name="android:paddingEnd">@dimen/candidates_gap</item>
   </style>
   <style name="candidates_item">
     <item name="android:layout_width">0dp</item>
     <item name="android:layout_height">match_parent</item>
     <item name="android:layout_weight">1</item>
-    <item name="android:layout_marginStart">@dimen/candidates_gap</item>
-    <item name="android:layout_marginTop">@dimen/candidates_margin_vertical</item>
+    <item name="android:layout_marginTop">3dp</item>
     <item name="android:layout_marginBottom">@dimen/candidates_margin_vertical</item>
-    <item name="android:padding">@dimen/candidates_suggestions_padding</item>
+    <item name="android:paddingStart">@dimen/candidates_suggestions_padding</item>
+    <item name="android:paddingEnd">@dimen/candidates_suggestions_padding</item>
     <item name="android:gravity">center</item>
-    <item name="android:background">@drawable/suggestions_item_background</item>
     <item name="android:textColor">?attr/colorLabel</item>
     <item name="android:maxLines">1</item>
   </style>
   <style name="candidates_emoji">
     <item name="android:layout_width">@dimen/candidates_emoji_width</item>
-    <item name="android:layout_height">@dimen/candidates_emoji_width</item>
+    <item name="android:layout_height">match_parent</item>
     <item name="android:layout_weight">0</item>
-    <item name="android:layout_marginStart">@dimen/candidates_gap</item>
-    <item name="android:padding">@dimen/candidates_suggestions_padding</item>
-    <item name="android:gravity">center</item>
-  </style>
-  <style name="change_dictionary">
-    <item name="android:layout_width">@dimen/candidates_btn_width</item>
-    <item name="android:layout_height">@dimen/candidates_btn_width</item>
-    <item name="android:layout_weight">0</item>
-    <item name="android:layout_gravity">center_vertical</item>
-    <item name="android:padding">@dimen/candidates_suggestions_padding</item>
-    <item name="android:background">@drawable/btn_change_dictionary</item>
-    <item name="android:gravity">center</item>
-  </style>
-  <style name="candidates_status">
-    <item name="android:layout_width">match_parent</item>
-    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">3dp</item>
+    <item name="android:layout_marginBottom">@dimen/candidates_margin_vertical</item>
+    <item name="android:paddingStart">@dimen/candidates_suggestions_padding</item>
+    <item name="android:paddingEnd">@dimen/candidates_suggestions_padding</item>
     <item name="android:gravity">center</item>
     <item name="android:textColor">?attr/colorLabel</item>
+    <item name="android:maxLines">1</item>
   </style>
-  <style name="candidates_lang_name">
-    <item name="android:layout_width">match_parent</item>
-    <item name="android:layout_height">wrap_content</item>
-    <item name="android:gravity">end|center_vertical</item>
-    <item name="android:textColor">?attr/colorSubLabel</item>
-    <item name="android:layout_marginEnd">@dimen/candidates_gap</item>
+  <style name="candidates_divider">
+    <item name="android:layout_width">1dp</item>
+    <item name="android:layout_height">24dp</item>
+    <item name="android:layout_weight">0</item>
+    <item name="android:layout_gravity">center_vertical</item>
   </style>
   <!-- Emoji pane -->
   <style name="emojiTypeButton">
@@ -297,40 +285,6 @@
     <item name="android:textColor">@color/ui_text_primary</item>
     <item name="android:textColorHint">@color/ui_text_hint</item>
     <item name="android:textSize">15sp</item>
-  </style>
-  <!-- Dictionaries activity -->
-  <style name="dictionary_list_view">
-    <item name="android:layout_width">fill_parent</item>
-    <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginTop">24dp</item>
-    <item name="android:layout_marginBottom">24dp</item>
-  </style>
-  <style name="dictionary_download_item">
-    <item name="android:orientation">horizontal</item>
-    <item name="android:layout_width">fill_parent</item>
-    <item name="android:layout_height">@dimen/dictionary_download_item_width</item>
-    <item name="android:gravity">center</item>
-    <item name="android:paddingLeft">48dp</item>
-    <item name="android:paddingRight">48dp</item>
-  </style>
-  <style name="dictionary_download_locale">
-    <item name="android:layout_weight">1</item>
-    <item name="android:layout_width">0dp</item>
-    <item name="android:layout_height">wrap_content</item>
-    <item name="android:textSize">16sp</item>
-  </style>
-  <style name="dictionary_download_size">
-    <item name="android:layout_weight">0</item>
-    <item name="android:layout_width">wrap_content</item>
-    <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_marginRight">8dp</item>
-    <item name="android:textSize">12sp</item>
-  </style>
-  <style name="dictionary_download_button">
-    <item name="android:layout_width">@dimen/dictionary_download_item_width</item>
-    <item name="android:layout_height">@dimen/dictionary_download_item_width</item>
-    <item name="android:padding">8dp</item>
-    <item name="android:scaleType">fitCenter</item>
   </style>
   <!-- App themes -->
   <style name="appThemeCore" parent="@android:style/Theme.DeviceDefault.DayNight">
