@@ -9,4 +9,5 @@
     android:focusable="false"
     android:clickable="false"
     android:background="@null"
+    android:duplicateParentState="true"
     android:buttonTint="@color/checkbox_tint"/>

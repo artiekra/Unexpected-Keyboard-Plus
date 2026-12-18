@@ -19,6 +19,7 @@
         android:id="@android:id/title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:duplicateParentState="true"
         android:textColor="@color/pref_title_color"
         android:textSize="16sp"
         android:fontFamily="sans-serif-medium"/>
@@ -27,6 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
+        android:duplicateParentState="true"
         android:textColor="@color/pref_summary_color"
         android:textSize="13sp"
         android:visibility="gone"/>
@@ -36,5 +38,6 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_gravity="center_vertical"
-      android:layout_marginStart="12dp"/>
+      android:layout_marginStart="12dp"
+      android:duplicateParentState="true"/>
 </LinearLayout>
